@@ -20,10 +20,10 @@ Case 5, Ghi chú: Gom việc từ ghi chú. Giữ nguyên case từ ngày 17.
 | Barrier | Việc nằm lẫn ở nhiều nơi với ghi chú thường; không có thời điểm rà lại cố định |
 | Consequence | Chỉ nhớ ra khi bị nhắc, trễ hạn, ảnh hưởng người giao việc |
 
-**Bằng chứng từ ngày 17** (chi tiết trong repo ngày 17, thư mục `interview/`):
-- P3 lưu việc ở ít nhất 3 nơi (ảnh, note điện thoại, Notepad máy tính); tìm lại "tầm 10 đến 15 phút"; quên việc nhóm trưởng giao, "phải vài ngày sau nhóm trưởng nhắc" mới nhớ ra và bị mắng.
-- P1 và P3 không có thời điểm rà lại cố định: P1 mở lại "khi rảnh", P3 mở khi "đột nhiên nhớ ra".
-- Cả P1 và P3 đều ưu tiên ghi nhanh hơn tìm dễ: "Ghi note khá là nhanh… mà việc tìm thì hơi bất tiện hơn" (P3).
+**Bằng chứng từ ngày 17** (trích từ [insight-summary.md](insight-summary.md)):
+- **Insight 1:** pain rõ nhất nằm ở việc do người khác giao. P3 quên việc nhóm trưởng giao, "Phải vài ngày sau nhóm trưởng nhắc mình, mình mới nhớ ra" (03:21), và bị mắng (03:31).
+- **Insight 2:** không ai có thời điểm rà lại cố định. P1 mở lại khi rảnh (03:01), P3 mở khi "đột nhiên nhớ ra" (03:57).
+- **Insight 3:** người dùng ưu tiên ghi nhanh hơn tìm dễ. P3 lưu ở ít nhất 3 nơi và tìm lại "tầm 10 đến 15 phút" (02:28).
 
 **Bằng chứng ngược chiều, nhóm giữ lại:** P1 và P2 kể về ghi chú kiến thức (bài để đọc, ý bài học), quên cũng không có hậu quả. Vì vậy giả thuyết được thu hẹp về **việc cần làm**, không phải mọi loại ghi chú. Ngày 17 mới có 1/3 người ủng hộ trực tiếp, nên đây vẫn là giả thuyết, chưa được chứng minh.
 
