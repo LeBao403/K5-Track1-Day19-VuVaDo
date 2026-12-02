@@ -164,7 +164,7 @@
       t.task = document.getElementById("name-" + id).value.trim() || t.task;
       var due = document.getElementById("due-" + id).value.trim();
       t.due = due; t.dueKnown = !!due;
-      t.reminder = due ? ("20:00 ngày trước hạn (" + due + ")") : "";
+      t.reminder = due ? "20:00 hôm trước" : "";
       t.editing = false; renderList();
     }
     function addFromIgnored(noteId) {
