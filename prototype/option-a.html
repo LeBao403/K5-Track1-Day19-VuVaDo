@@ -16,6 +16,9 @@
       padding: var(--sp-5) var(--sp-4);
     }
     .screen-content::-webkit-scrollbar { display: none; }
+    .screen-content section :is(button, input, summary) {
+      scroll-margin-block-start: calc(var(--sp-7) + var(--sp-4));
+    }
     .flow-hint { margin: 0 0 var(--sp-3); font-size: var(--fs-sm); }
     .note-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .note:has(.due-controls:not([hidden])) { grid-column: 1 / -1; }
@@ -35,11 +38,16 @@
     .task .warn, .task-actions { margin-block-start: var(--sp-2); }
     .src summary:focus-visible { outline: thin solid var(--ring); outline-offset: var(--sp-1); }
     .btn-danger:hover { background: var(--card); border-color: var(--danger); }
-    .option-nav { position: static; margin: 0; }
-    .option-nav .btn-primary {
-      min-block-size: calc(var(--sp-6) + var(--sp-3));
-      padding-inline: var(--sp-5);
+    .screen-action {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      margin-inline: calc(-1 * var(--sp-4));
+      padding: var(--sp-2) var(--sp-4);
+      background: var(--c-blue-soft);
     }
+    .screen-action button { min-block-size: calc(var(--sp-6) + var(--sp-3)); }
+    .app > .tabbar { position: static; margin: 0; }
   </style>
 </head>
 <body>
@@ -53,6 +61,9 @@
   <main class="app">
     <div class="screen-content" id="screen-content">
       <div class="topbar" id="topbar"></div>
+      <div class="screen-action">
+        <button class="btn-primary" id="switch-screen" type="button" aria-controls="critical">Xem danh sách việc</button>
+      </div>
 
       <!-- Màn hình bối cảnh dùng chung nằm ở index.html. -->
       <section id="interaction" aria-labelledby="notes-heading">
@@ -67,9 +78,6 @@
         <ul id="tasks" hidden></ul>
       </section>
     </div>
-    <nav class="tabbar option-nav" aria-label="Điều hướng phương án A">
-      <button class="btn-primary" id="switch-screen" type="button" aria-controls="critical">Xem danh sách việc</button>
-    </nav>
   </main>
 
   <footer class="footer">
