@@ -1,79 +1,188 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Design system · Prototype</title>
-  <link rel="stylesheet" href="common.css">
-  <style>
-    /* Chỉ dùng cho trang hướng dẫn này */
-    .ds { max-width: 760px; margin: 24px auto; padding: var(--sp-5); background: var(--bg); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
-    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--sp-2); }
-    .sw { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--card); font-size: var(--fs-sm); }
-    .sw .chip { height: 44px; }
-    .sw div:last-child { padding: 6px var(--sp-2); }
-    code { font-size: var(--fs-sm); background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--card); }
-    th, td { text-align: left; padding: var(--sp-2); border-bottom: 1px solid var(--line); vertical-align: top; }
-    .demo { max-width: 420px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system · Ghi chú · VuVaDo</title>
+<link rel="stylesheet" href="common.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* Chỉ dùng cho trang tài liệu này. Swatch dùng mã hex để hiển thị, option phải dùng var(--...) */
+  body { background: #fff; }
+  .ds { max-width: 1120px; margin: 0 auto; padding: 56px 40px 96px; }
+  .ds h1 { font-family: "Caveat", cursive; font-weight: 600; font-size: 64px; line-height: 1; color: var(--c-purple); margin: 0 0 12px; }
+  .ds h2 { font-size: 24px; font-weight: 600; margin: 72px 0 6px; }
+  .ds h3 { font-size: 15px; font-weight: 600; margin: 32px 0 12px; }
+  .ds .sub { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+  .back { font-size: 13px; }
+  .grid { display: grid; gap: 20px 16px; }
+  .g8 { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .g6 { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .sw .b { height: 64px; border-radius: var(--radius-lg); border: 1px solid rgba(0,0,0,.06); }
+  .sw .n { font-size: 12px; margin-top: 8px; font-weight: 500; }
+  .sw .h { font-size: 11px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .panelbox { background: #f5f5f7; border-radius: var(--radius-xl); padding: 24px; }
+  .specimen { display: grid; grid-template-columns: 260px 1fr; gap: 16px; align-items: center; padding: 10px 0; }
+  .specimen .k { font-size: 11px; color: var(--muted); }
+  .sp-bar { background: var(--c-purple); border-radius: 3px; height: 28px; margin-bottom: 8px; opacity: .85; }
+  .rad { height: 84px; background: #f5f5f7; border: 1px solid #e0e0e5; margin-bottom: 8px; }
+  .shadow-demo { height: 84px; background: #fff; border-radius: var(--radius-xl); margin-bottom: 10px; }
+  .lbl { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-lg { padding: 12px 22px; border-radius: var(--radius-pill); font-size: 15px; font-weight: 500; }
+  .btn-pill { border-radius: var(--radius-pill); }
+  .btn-ink { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn-hover { background: #2c2c2e; color: #fff; border-color: #2c2c2e; }
+  .btn-dis { background: #d2d2d7; color: #fff; border-color: #d2d2d7; cursor: not-allowed; }
+  .btn-sec { background: #e8e8ed; color: var(--text); border-color: #e8e8ed; }
+  .search { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #e8e8ed; border-radius: var(--radius-pill); padding: 10px 16px; font-size: 13px; color: var(--muted); width: 280px; box-shadow: var(--shadow-sm); }
+  .search.focus { border: 2px solid var(--c-blue); }
+  .flbl { font-size: 12px; font-weight: 500; margin-bottom: 6px; display: block; }
+  .tile-lg { width: 56px; height: 56px; border-radius: 28px; font-size: 20px; }
+  .fcard { border-radius: var(--radius-xl); padding: 20px; color: #fff; min-height: 220px; }
+  .fcard b { font-size: 18px; display: block; margin: 10px 0 4px; }
+  .fcard p { font-size: 13px; margin: 0 0 14px; opacity: .85; }
+  .fcard .mock { background: rgba(0,0,0,.25); border-radius: var(--radius-lg); height: 70px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .fcard .pill { background: #fff; color: var(--ink); font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px; display: inline-block; }
+  .ncard { background: #f5f5f7; border-radius: var(--radius-lg); padding: 18px; max-width: 320px; }
+  .ncard b { display: block; font-size: 15px; margin: 10px 0 4px; }
+  .ncard p { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .ncard a { font-size: 13px; color: var(--c-blue); text-decoration: none; }
+  .faq { background: var(--warm); border-radius: var(--radius-lg); padding: 4px 20px; }
+  .faq div { padding: 14px 0; border-bottom: 1px solid #e8e8ed; font-size: 14px; display: flex; justify-content: space-between; }
+  .faq div:last-child { border: 0; display: block; color: var(--muted); }
+  .faq div:last-child b { display: flex; justify-content: space-between; color: var(--text); margin-bottom: 6px; font-weight: 500; }
+  .cg { background: #f5f5f7; border-radius: var(--radius-lg); padding: 16px 20px; font-size: 13px; }
+  .cg h4 { margin: 10px 0 6px; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+  .cg ul { margin: 0 0 8px; padding-left: 18px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 12px 0 8px; }
+  .three { display: grid; grid-template-columns: 90fr 9fr 1fr; }
+  .cr { display: grid; grid-template-columns: 90px 1fr 90px 1fr; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #ececf0; font-size: 13px; }
+  .aa { height: 40px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius); font-weight: 600; }
+  .demo { max-width: 420px; }
+  code { font-size: 12px; background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
+  .rules { background: #f5f5f7; border-radius: var(--radius-xl); padding: 20px 28px; font-size: 14px; }
+</style>
 </head>
 <body>
 <div class="ds">
-  <h1 style="font-size:22px;margin:0">Design system dùng chung</h1>
-  <p class="muted">Dựa trên <b>shadcn/ui</b> (theme zinc, <a href="https://ui.shadcn.com" target="_blank">ui.shadcn.com</a>) và bảng màu Tailwind CSS. Cả 3 option A, B, C dùng chung màu, chữ và thành phần dưới đây (file <code>common.css</code>). Cùng một ý nghĩa thì dùng cùng một màu và cùng một thành phần ở mọi option, để tester so sánh <b>cơ chế</b> chứ không bị phân tâm vì giao diện khác nhau.</p>
-  <p><a href="index.html">← Về trang chọn phương án</a></p>
+  <a class="back" href="index.html">← Về trang chọn phương án</a>
+  <h1 style="margin-top:16px">Design system · Ghi chú</h1>
+  <p class="sub">Dựa trên kit OneNotch (Figma, tham khảo nội bộ) và shadcn/ui. Foundations, màu, chữ, khoảng cách, thành phần. Cả 3 option A, B, C dùng chung file <code>common.css</code>. Dùng <code>var(--...)</code>, không gõ số hay mã màu trong file option.</p>
 
-  <div class="section-title">1. Màu và ý nghĩa</div>
-  <div class="swatches" id="swatches"></div>
-  <p class="muted" style="font-size:var(--fs-sm)">Màu trạng thái có nghĩa cố định: <b>xanh lá</b> = chắc chắn hoặc đã xong · <b>tím</b> = trung bình · <b>vàng</b> = AI không chắc, cần người dùng xem · <b>đỏ</b> = bỏ hoặc xoá · <b>xanh dương</b> = thứ do AI tạo hoặc lời giải thích về AI · <b>đen</b> = hành động chính.</p>
+  <!-- ============ FOUNDATIONS ============ -->
+  <h2>Primitive colors</h2>
+  <p class="sub">Bảng màu gốc. Option không dùng trực tiếp, chỉ dùng token ngữ nghĩa bên dưới.</p>
+  <div class="grid g8" id="prim"></div>
 
-  <div class="section-title">2. Chữ</div>
-  <div class="card">
-    <div style="font-size:var(--fs-lg);font-weight:var(--fw-bold)">Tiêu đề màn hình · --fs-lg 20px</div>
-    <div style="font-size:var(--fs-md)">Chữ thường · --fs-md 15px</div>
-    <div style="font-size:var(--fs-sm)" class="muted">Chú thích, minh chứng · --fs-sm 13px</div>
-    <div style="font-size:var(--fs-xs)" class="muted">Nhãn, giờ · --fs-xs 12px</div>
-    <div class="muted" style="font-size:var(--fs-sm);margin-top:6px">Font: Inter (có hỗ trợ tiếng Việt; không tải được thì dùng font hệ thống). Đậm dùng --fw-bold 600.</div>
+  <h2>Semantic colors</h2>
+  <p class="sub">Tên biến trong <code>common.css</code>. Màu trạng thái giữ nghĩa cố định ở mọi option.</p>
+  <div class="grid g6" id="sem"></div>
+  <h3>Accent theo loại ghi chú</h3>
+  <div class="grid g6" id="acc"></div>
+
+  <h2>Typography</h2>
+  <p class="sub">Hanken Grotesk (có tiếng Việt), dự phòng Inter. Dòng chữ mẫu lấy từ app ghi chú.</p>
+  <div id="type"></div>
+
+  <h2>Spacing</h2>
+  <p class="sub">Thang 4px. <code>--sp-1</code> đến <code>--sp-7</code>.</p>
+  <div class="row" id="space" style="align-items:flex-end;gap:20px"></div>
+
+  <h2>Radius</h2>
+  <div class="grid g8" id="radius"></div>
+
+  <h2>Elevation</h2>
+  <p class="sub">Thẻ thường dùng bóng rất nhẹ. Bóng đậm chỉ cho khung điện thoại và menu nổi.</p>
+  <div class="grid g6" id="shadow" style="background:#f5f5f7;padding:24px;border-radius:24px"></div>
+
+  <!-- ============ COLOR NOTES ============ -->
+  <h2>Cách phối màu · 90 / 9 / 1</h2>
+  <p class="sub">Gần như toàn trắng và xám, một nút mực làm hành động chính, accent chỉ đi cùng icon và nhãn.</p>
+  <div class="bar three"><div style="background:#e8e8ed"></div><div style="background:#111"></div><div style="background:var(--c-purple)"></div></div>
+  <div class="row" style="gap:32px;font-size:13px">
+    <span><b>90% trung tính</b><br><code>--bg</code> <code>--card</code> <code>--muted-bg</code> chữ</span>
+    <span><b>9% mực</b><br><code>--primary</code> nút chính</span>
+    <span><b>1% accent</b><br>icon tile, nhãn, gạch chân</span>
   </div>
 
-  <div class="section-title">3. Khoảng cách và bo góc</div>
-  <div class="card" style="font-size:14px">
-    Khoảng cách theo bội số 4px: <code>--sp-1</code> 4 · <code>--sp-2</code> 8 · <code>--sp-3</code> 12 · <code>--sp-4</code> 16 · <code>--sp-5</code> 24.<br>
-    Bo góc: <code>--radius-sm</code> 6px (nút nhỏ) · <code>--radius</code> 10px (nút, ô nhập, thông điệp) · <code>--radius-lg</code> 14px (thẻ) · <code>--radius-pill</code> (nhãn).
+  <h3>Tương phản (WCAG, tính từ kit)</h3>
+  <div id="contrast"></div>
+
+  <!-- ============ COMPONENTS ============ -->
+  <h2 style="margin-top:96px">Component library</h2>
+  <p class="sub">Class có sẵn trong <code>common.css</code>. Hàng 'Mới' là phần thêm từ OneNotch.</p>
+
+  <h3>Button · <code>button</code> <code>.btn-primary</code> <code>.btn-small</code> <code>.btn-danger</code></h3>
+  <div class="panelbox row">
+    <button class="btn-primary btn-lg btn-pill">Lưu danh sách</button>
+    <button class="btn-lg btn-pill btn-hover">Hover</button>
+    <button class="btn-lg btn-pill btn-dis" disabled>Disabled</button>
+    <button class="btn-lg btn-pill btn-sec">Sửa</button>
+    <button class="btn-small">Sửa nhỏ</button>
+    <button class="btn-small btn-danger">Bỏ</button>
   </div>
 
-  <div class="section-title">4. Thành phần</div>
-  <table>
-    <tr><th style="width:38%">Thành phần</th><th>Dùng khi</th></tr>
-    <tr><td><button class="btn-primary">Lưu danh sách</button><br><code>.btn-primary</code></td><td>Hành động chính của màn hình. Mỗi màn hình chỉ một nút chính</td></tr>
-    <tr><td><button>Sửa</button> <button class="btn-small">Sửa</button><br><code>button</code>, <code>.btn-small</code></td><td>Hành động phụ. Trong thẻ việc dùng bản nhỏ</td></tr>
-    <tr><td><button class="btn-small btn-danger">Bỏ</button><br><code>.btn-danger</code></td><td>Bỏ, xoá, hoàn tác tất cả. Luôn đi kèm cách hoàn tác</td></tr>
-    <tr><td><span class="badge badge-high">Độ tự tin: cao</span><br><span class="badge badge-mid">Độ tự tin: trung bình</span><br><span class="badge badge-low">Độ tự tin: thấp</span><br><code>confidenceBadge(level)</code></td><td>Độ tự tin của AI cho từng việc. Gọi hàm, không tự viết nhãn</td></tr>
-    <tr><td><span class="badge badge-ai">Do AI tạo tự động</span> <span class="badge badge-user">Bạn tự thêm</span><br><code>.badge-ai</code>, <code>.badge-user</code></td><td>Phân biệt việc do AI tạo và việc người dùng tự thêm</td></tr>
-    <tr><td><div class="warn">Chưa rõ hạn, bạn đặt hạn giúp.</div><code>.warn</code></td><td>AI không chắc hoặc thiếu thông tin, cần người dùng xử lý</td></tr>
-    <tr><td><div class="ok">Đã lưu 4 việc.</div><code>.ok</code></td><td>Xác nhận một thao tác đã xong</td></tr>
-    <tr><td><div class="panel" style="margin:0">Một câu nói rõ AI làm gì và giới hạn.</div><code>.panel</code></td><td>Thiết lập kỳ vọng (Expectation) trước khi người dùng dùng AI</td></tr>
-    <tr><td><span class="tag">Ảnh chụp</span><br><code>.tag</code></td><td>Loại ghi chú, nhãn phụ trung tính</td></tr>
-  </table>
+  <h3>Badge · <code>.badge-*</code></h3>
+  <div class="panelbox row" id="badges"></div>
 
-  <div class="section-title">5. Thẻ việc mẫu</div>
+  <h3>Icon tile · <code>.icon-tile .it-*</code> (mới)</h3>
+  <div class="panelbox row">
+    <span class="icon-tile it-blue tile-lg">T</span><span class="icon-tile it-pink tile-lg">A</span><span class="icon-tile it-orange tile-lg">V</span><span class="icon-tile it-purple tile-lg">AI</span><span class="icon-tile it-indigo tile-lg">Σ</span><span class="icon-tile it-green tile-lg">✓</span>
+  </div>
+
+  <h3>Kbd · <code>.kbd</code> (mới)</h3>
+  <div><span class="kbd">⌘ K</span> <span class="kbd">⌘ ⇧ V</span></div>
+
+  <h3>Search · Field · Chip (mới)</h3>
+  <div class="panelbox">
+    <div class="row" style="margin-bottom:20px">
+      <div class="search">🔍 Tìm trong ghi chú...</div>
+      <div class="search focus">🔍 Tìm trong ghi chú...</div>
+    </div>
+    <div class="row" style="align-items:flex-start;gap:24px;margin-bottom:20px">
+      <div style="width:260px"><label class="flbl">Tên việc</label><input class="field" placeholder="Nộp bài Lab 19"></div>
+      <div style="width:260px"><label class="flbl">Hạn</label><input class="field" style="border:2px solid var(--c-blue)" placeholder="Thứ 5, 23:59"></div>
+    </div>
+    <div class="row"><span class="chip selected">Tất cả</span><span class="chip">Việc</span><span class="chip">Ảnh chụp</span><span class="chip">Do AI tạo</span></div>
+  </div>
+
+  <h3>Note-type card (mới, theo Feature card OneNotch)</h3>
+  <div class="grid g6" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">
+    <div class="fcard" style="background:var(--c-purple)"><span class="icon-tile" style="background:rgba(255,255,255,.25)">AI</span><b>Việc do AI gom</b><p>AI đọc ghi chú trong ngày và đề xuất danh sách việc.</p><span class="pill">Xem lại</span><div class="mock" style="margin-top:14px">Xem trước</div></div>
+    <div class="fcard" style="background:var(--c-indigo)"><span class="icon-tile" style="background:rgba(255,255,255,.25)">Σ</span><b>Tổng hợp cuối ngày</b><p>Rà cùng AI trước khi lưu.</p><span class="pill">Bắt đầu</span><div class="mock" style="margin-top:14px">Xem trước</div></div>
+    <div class="fcard" style="background:var(--c-blue)"><span class="icon-tile" style="background:rgba(255,255,255,.25)">T</span><b>Ghi chú văn bản</b><p>Viết nhanh, gắn nhãn sau.</p><span class="pill">Mở</span><div class="mock" style="margin-top:14px">Xem trước</div></div>
+    <div class="fcard" style="background:var(--c-pink)"><span class="icon-tile" style="background:rgba(255,255,255,.25)">A</span><b>Ảnh chụp</b><p>Chụp bảng, ghi chú giấy.</p><span class="pill">Mở</span><div class="mock" style="margin-top:14px">Xem trước</div></div>
+  </div>
+  <p class="sub" style="margin-top:8px">Nền accent đậm chỉ dùng cho thẻ giới thiệu, không dùng làm nền màn hình app.</p>
+
+  <h3>Info card · FAQ · Changelog</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div class="ncard"><span class="icon-tile it-pink" style="width:12px;height:12px;border-radius:3px"></span><b>Ghi chú ảnh chụp</b><p>Ảnh, chữ nhận dạng và ghi chú gắn với nhau để AI có minh chứng.</p><a href="#">Xem ví dụ →</a></div>
+    <div class="faq"><div>AI có tự lưu việc không? <span>+</span></div><div><b>AI có tự lưu việc không? <span>−</span></b>Không. AI chỉ đề xuất, bạn xem lại rồi mới lưu.</div></div>
+    <div class="cg"><h4><span class="dot" style="background:var(--c-green)"></span>Mới</h4><ul><li>Chế độ rà cuối ngày</li></ul><h4><span class="dot" style="background:var(--c-blue)"></span>Cải tiến</h4><ul><li>Minh chứng bấm xem ghi chú gốc</li></ul><h4><span class="dot" style="background:var(--c-orange)"></span>Sửa lỗi</h4><ul><li>Hoàn tác việc vừa bỏ</li></ul></div>
+  </div>
+
+  <h3>Thẻ việc · <code>.task</code> <code>.task.low</code> <code>.task.removed</code></h3>
   <div class="demo" id="demo"></div>
-  <p class="muted" style="font-size:var(--fs-sm)">Thẻ thường · thẻ AI không chắc (<code>.task.low</code>, viền vàng) · thẻ vừa bị bỏ (<code>.task.removed</code> + <code>.undo-bar</code>). Minh chứng dùng <code>sourceHtml(noteId)</code>, bấm vào để xem ghi chú gốc.</p>
 
-  <div class="section-title">6. Thông báo hệ thống</div>
+  <h3>Cảnh báo, xác nhận, thông báo · <code>.warn</code> <code>.ok</code> <code>.panel</code> <code>.notif</code></h3>
   <div class="demo">
-    <button class="notif"><div class="small">Ghi chú · 21:30</div><b>Tiêu đề thông báo</b><div>Một dòng mô tả.</div></button>
+    <div class="warn">Chưa rõ hạn, bạn đặt hạn giúp.</div>
+    <div class="ok" style="margin-top:8px">Đã lưu 4 việc.</div>
+    <div class="panel" style="margin-top:8px">Một câu nói rõ AI làm gì và giới hạn.</div>
+    <button class="notif" style="margin-top:8px"><div class="small">Ghi chú · 21:30</div><b>Tiêu đề thông báo</b><div>Một dòng mô tả.</div></button>
   </div>
-  <p class="muted" style="font-size:var(--fs-sm)"><code>.notif</code>: dùng khi hệ thống chủ động báo cho người dùng (ví dụ AI tự chạy).</p>
 
-  <div class="section-title">7. Quy tắc</div>
-  <div class="card" style="font-size:14px">
+  <h2>Quy tắc</h2>
+  <div class="rules">
     <ul style="margin:0;padding-left:18px">
-      <li>Không đặt màu, cỡ chữ, khoảng cách bằng số trực tiếp trong option. Dùng biến <code>var(--...)</code> hoặc class có sẵn.</li>
-      <li>Cùng một ý nghĩa thì dùng cùng một thành phần ở cả A, B, C (ví dụ "chưa rõ hạn" luôn là <code>.warn</code>).</li>
+      <li>Không đặt màu, cỡ chữ, khoảng cách bằng số trong option. Dùng <code>var(--...)</code> hoặc class có sẵn.</li>
+      <li>Cùng một ý nghĩa thì cùng một thành phần ở cả A, B, C (ví dụ "chưa rõ hạn" luôn là <code>.warn</code>).</li>
+      <li>Mỗi màn hình tối đa một nút chính (mực). Accent chỉ ở icon và nhãn. Chữ trên cam và xanh lá dùng <code>--ink</code>.</li>
       <li>Không làm một option đẹp hơn hẳn các option khác.</li>
-      <li>Cần thành phần mới: báo cả nhóm rồi thêm vào <code>common.css</code>, không định nghĩa riêng trong file option.</li>
+      <li>Cần thành phần mới: báo cả nhóm rồi thêm vào <code>common.css</code>.</li>
     </ul>
   </div>
 </div>
@@ -81,24 +190,60 @@
 <script src="fixture.js"></script>
 <script src="common.js"></script>
 <script>
-  var tokens = [
-    ["--primary", "Hành động chính (nút đen)"], ["--accent", "Do AI tạo, giải thích về AI"], ["--accent-soft", "Nền khung giải thích"],
-    ["--ok", "Chắc chắn, đã xong"], ["--ok-soft", "Nền xác nhận"],
-    ["--info", "Độ tự tin trung bình"], ["--warn", "AI không chắc, cần xem"],
-    ["--warn-soft", "Nền cảnh báo"], ["--danger", "Bỏ, xoá"],
-    ["--text", "Chữ chính"],
-    ["--muted", "Chữ phụ"], ["--line", "Viền"], ["--muted-bg", "Nền minh chứng, thẻ đã bỏ"], ["--bg", "Nền màn hình app"], ["--card", "Nền thẻ"]
-  ];
-  document.getElementById("swatches").innerHTML = tokens.map(function (t) {
-    return '<div class="sw"><div class="chip" style="background:var(' + t[0] + ')"></div><div><code>' + t[0] + '</code><br>' + t[1] + '</div></div>';
-  }).join("");
+  function sw(list, cols) {
+    return list.map(function (c) {
+      var bg = c[1].charAt(0) === '-' ? 'var(' + c[1] + ')' : c[1];
+      return '<div class="sw"><div class="b" style="background:' + bg + '"></div><div class="n">' + c[0] + '</div><div class="h">' + c[1] + '</div></div>';
+    }).join('');
+  }
+  document.getElementById('prim').innerHTML = sw([
+    ['white','#ffffff'],['black','#000000'],['ink','#111111'],['gray/50','#fafaf9'],['gray/75','#fbfaf7'],['gray/100','#f5f5f7'],['gray/200','#e8e8ed'],['gray/300','#d2d2d7'],
+    ['gray/500','#77777c'],['gray/600','#6e6e73'],['gray/700','#555555'],['gray/800','#2c2c2e'],['gray/900','#1d1d1f'],['blue/500','#007aff'],['purple/500','#8e5cf5'],['purple/600','#7c3aed'],
+    ['pink/500','#ff375f'],['orange/500','#ff9f0a'],['green/500','#34c759'],['yellow/400','#f4c95d']]);
+  document.getElementById('sem').innerHTML = sw([
+    ['Nền màn hình','--bg'],['Nền thẻ','--card'],['Nền phụ, chip','--muted-bg'],['Nền ấm','--warm'],['Viền','--line'],['Chữ chính','--text'],['Chữ phụ','--muted'],
+    ['Nút chính','--primary'],['Do AI, giải thích','--accent'],['Chắc chắn, xong','--ok'],['Trung bình','--info'],['AI không chắc','--warn'],['Nền cảnh báo','--warn-soft'],['Bỏ, xoá','--danger']]);
+  document.getElementById('acc').innerHTML = sw([
+    ['Văn bản','--c-blue'],['Ảnh chụp','--c-pink'],['Việc','--c-orange'],['Do AI','--c-purple'],['Tổng hợp','--c-indigo'],['Xong','--c-green']]);
+
+  var T = [
+    ['Tiêu đề lớn · --fs-xl 28 · 600','font-size:var(--fs-xl);font-weight:600','Ghi chú nhỏ. Việc rõ ràng.'],
+    ['Tiêu đề màn hình · --fs-lg 20 · 600','font-size:var(--fs-lg);font-weight:600','Việc cần làm hôm nay'],
+    ['Chữ thường · --fs-md 15 · 400','font-size:var(--fs-md)','AI gom việc từ ghi chú trong ngày của bạn.'],
+    ['Chú thích · --fs-sm 13 · 400','font-size:var(--fs-sm)','Minh chứng: ghi chú lúc 21:30, bấm để xem gốc.'],
+    ['Nhãn, giờ · --fs-xs 12 · 500','font-size:var(--fs-xs);font-weight:500','Do AI tạo tự động · 21:30']];
+  document.getElementById('type').innerHTML = T.map(function (t) {
+    return '<div class="specimen"><div class="k">' + t[0] + '</div><div style="' + t[1] + '">' + t[2] + '</div></div>';
+  }).join('');
+
+  document.getElementById('space').innerHTML = [4,8,12,16,24,32,48].map(function (n, i) {
+    return '<div><div class="sp-bar" style="width:' + n + 'px"></div><div class="lbl">--sp-' + (i < 5 ? i + 1 : i + 1) + ' = ' + n + '</div></div>';
+  }).join('');
+  document.getElementById('radius').innerHTML = [['--radius-sm',6],['--radius',10],['--radius-lg',14],['--radius-xl',24],['--radius-pill',999]].map(function (r) {
+    return '<div><div class="rad" style="border-radius:var(' + r[0] + ')"></div><div class="lbl">' + r[0] + ' = ' + r[1] + '</div></div>';
+  }).join('');
+  document.getElementById('shadow').innerHTML = [['--shadow','thẻ thường'],['--shadow-card','thẻ nổi'],['--shadow-pop','menu, toast'],['--shadow-lg','khung điện thoại']].map(function (s) {
+    return '<div><div class="shadow-demo" style="box-shadow:var(' + s[0] + ')"></div><div class="lbl">' + s[0] + '<br>' + s[1] + '</div></div>';
+  }).join('');
+
+  var C = [['#111','#fff','Chữ chính trên nền trang','16.8 : 1','AAA'],['#fff','#111','Chữ trắng trên nút mực','18.9 : 1','AAA'],
+    ['#fff','#7c3aed','Chữ trắng trên tím','5.7 : 1','AA'],['#fff','#5856d6','Chữ trắng trên chàm','5.65 : 1','AA'],
+    ['#fff','#007aff','Chữ trắng trên xanh dương','4.0 : 1','Chỉ chữ lớn, icon'],['#fff','#ff375f','Chữ trắng trên hồng','3.5 : 1','Chỉ chữ lớn, icon'],
+    ['#fff','#ff9f0a','Chữ trắng trên cam','2.1 : 1','KHÔNG dùng, dùng chữ --ink'],['#fff','#34c759','Chữ trắng trên xanh lá','2.2 : 1','KHÔNG dùng, dùng chữ --ink']];
+  document.getElementById('contrast').innerHTML = C.map(function (c) {
+    return '<div class="cr"><div class="aa" style="color:' + c[0] + ';background:' + c[1] + ';border:1px solid #e8e8ed">Aa</div><div>' + c[2] + '</div><div><b>' + c[3] + '</b></div><div>' + c[4] + '</div></div>';
+  }).join('');
+
+  document.getElementById('badges').innerHTML =
+    confidenceBadge('cao') + confidenceBadge('trung bình') + confidenceBadge('thấp') +
+    '<span class="badge badge-ai">Do AI tạo tự động</span><span class="badge badge-user">Bạn tự thêm</span><span class="tag">Ảnh chụp</span>';
 
   var t = window.FIXTURE.aiTasks;
-  document.getElementById("demo").innerHTML =
-    '<div class="card task"><div class="head"><div class="name">' + t[0].task + '</div>' + confidenceBadge("cao") + '</div>' +
+  document.getElementById('demo').innerHTML =
+    '<div class="card task"><div class="head"><div class="name">' + t[0].task + '</div>' + confidenceBadge('cao') + '</div>' +
       '<div class="due">Hạn: <b>' + t[0].due + '</b></div>' + sourceHtml(t[0].source) +
       '<div class="row" style="margin-top:8px"><button class="btn-small">Sửa</button><button class="btn-small btn-danger">Bỏ</button></div></div>' +
-    '<div class="card task low"><div class="head"><div class="name">' + t[4].task + '</div>' + confidenceBadge("thấp") + '</div>' +
+    '<div class="card task low"><div class="head"><div class="name">' + t[4].task + '</div>' + confidenceBadge('thấp') + '</div>' +
       '<div class="warn" style="margin-top:6px">Chưa rõ hạn, bạn đặt hạn giúp.</div>' + sourceHtml(t[4].source) + '</div>' +
     '<div class="card task removed"><div class="undo-bar"><span>Đã bỏ: ' + t[4].task + '</span><button class="btn-small">Hoàn tác</button></div></div>';
 </script>
