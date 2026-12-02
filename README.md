@@ -33,6 +33,8 @@ Case 5, Ghi chú: Gom việc từ ghi chú. Giữ nguyên case từ ngày 17.
 
 ## 3. Three Solution Options
 
+Insight tổng hợp ngày 17: [insight-summary.md](insight-summary.md).
+
 Chi tiết cơ chế, Comparison Contract, Distance Check và Human–AI Decision Table: [three-option-design-sheet.md](three-option-design-sheet.md). Link prototype: [prototype-link.md](prototype-link.md).
 
 | | Option A: Tự đánh dấu khi ghi | Option B: Cuối ngày rà cùng AI | Option C: AI tự gom và nhắc |
