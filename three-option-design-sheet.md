@@ -1,6 +1,6 @@
 # Three-Option Design Sheet · Case 5: Gom việc từ ghi chú
 
-> Mục 1 đến 3 (nguồn Parking Lot, Comparison Contract, Distance Check) đã được cả nhóm chốt ở Chặng 2. Mục 4 (Human–AI Design Pass) điền ở Chặng 3.
+> Mục 1 đến 3 (nguồn Parking Lot, Comparison Contract, Distance Check) đã được cả nhóm chốt ở Chặng 2. Mục 4 (Human–AI Design Pass, Gate 3) đã được cả nhóm chốt ở Chặng 3.
 
 ## 1. Hypothesis Problem làm điểm tựa
 
@@ -72,7 +72,7 @@ Ghi chú 1 và 2 dựa trên chuyện P3 kể ở ngày 17 (việc nhóm trưở
 
 ### 4.2. Human–AI Decision Table
 
-*(Mỗi người điền cột option của mình ở Chặng 3, cả nhóm rà chung.)*
+*(Mỗi người điền cột option của mình, cả nhóm đã rà và chốt ở Chặng 3.)*
 
 | Trụ cột | Option A (Thịnh) | Option B (Văn) | Option C (Bảo) |
 | :--- | :--- | :--- | :--- |
