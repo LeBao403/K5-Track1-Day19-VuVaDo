@@ -59,7 +59,7 @@ Chi tiết cơ chế, Comparison Contract, Distance Check và Human–AI Decisio
 
 **Phần làm chung:** tạo repo và khung bài, soạn bản nháp giả thuyết vấn đề, Insight Summary từ 3 Interview Record ngày 17, mô tả 3 option, Comparison Contract và Distance Check để nhóm rà và chốt ở Chặng 1–3. Dựng bộ 7 ghi chú mẫu cùng kết quả AI dựng sẵn có 2 lỗi cố ý để kiểm tra người dùng có phát hiện và sửa không, soạn kịch bản test (có thêm bước xin ghi âm) và bật GitHub Pages để tester mở prototype bằng link.
 
-**Hỗ trợ đồng đội:** dựng khung prototype dùng chung và template để Thịnh và Văn dựng Option A, B trên cùng dữ liệu và giao diện. Đề nghị làm lại giao diện theo một design system có sẵn (shadcn/ui) để 3 option nhìn thống nhất, khôi phục cột C trong bảng 4 trụ cột khi bị mất lúc merge, và bấm thử chéo Option A, B ở Chặng 4.
+**Hỗ trợ đồng đội:** dựng khung prototype dùng chung và template để Thịnh và Văn dựng Option A, B trên cùng dữ liệu và giao diện. Đề nghị làm lại giao diện theo một design system có sẵn (shadcn/ui) để 3 option nhìn thống nhất, khôi phục cột C trong bảng 4 trụ cột khi bị mất lúc merge, và bấm thử chéo Option A, B ở Chặng 4. Làm lại khung prototype dùng chung theo dạng điện thoại thật (kiểu iOS), thêm lịch chọn ngày và giờ cho ô hạn ở Option B, C, và chỉnh Option A cho khớp khung chung.
 
 ## 5. Dữ liệu kiểm thử và bài học
 
@@ -69,6 +69,7 @@ Chi tiết cơ chế, Comparison Contract, Distance Check và Human–AI Decisio
 - Phiên của Văn với P1: xem [prototype-feedback-2A202603474.md](prototype-feedback-2A202603474.md)
 - Phiên của Thịnh với P2: xem [prototype-feedback-2A202603953.md](prototype-feedback-2A202603953.md)
 - Phiên của Bảo với P3: xem [prototype-feedback-2A202603888.md](prototype-feedback-2A202603888.md)
+  - **Tóm tắt (Bảo với P3, thứ tự C → A → B):** P3 hoàn thành nhiệm vụ ở cả 3 option. Ở C và B, P3 phát hiện và bỏ ghi chú mua đồ bị đưa nhầm (dừng lại khi thấy viền vàng) và tự đặt hạn cho bài tập chương 3, nhưng không mở ghi chú gốc ở các thẻ độ tự tin cao và không xem mục "Ghi chú AI bỏ qua". Ở A, P3 tự bỏ sót việc đóng tiền ký túc xá trong ghi chú ghi âm và lúng túng với ô chọn ngày. P3 chọn **Option C**: "C tiện nhất, nó tự nhắc luôn, mình hay quên mở lại lắm", nhưng vẫn lo AI bỏ sót việc nhóm trưởng giao. Đề xuất từ phiên này: đưa thông tin "AI bỏ qua 2 ghi chú" lên thông báo và đầu danh sách.
 
 ### Tổng hợp 3 phiên, Next Change, Still Unproven
 Xem [group-feedback-synthesis.md](group-feedback-synthesis.md).
