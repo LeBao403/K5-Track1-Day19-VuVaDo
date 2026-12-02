@@ -2,7 +2,7 @@
 
 Danh sách thành viên: xem [TEAM.md](TEAM.md). Repo ngày 17: https://github.com/zannngyn/K5-Track1-Day17-VuVaDo
 
-> Trạng thái: **bản nháp trước buổi học.** Mục 2 và 3 là đề xuất để nhóm chốt ở Chặng 1 và Chặng 2. Mục 4, 5, 6 điền sau khi dựng prototype và test.
+> Trạng thái: mục 2 (Hypothesis Problem) và mục 3 (3 option) đã được cả nhóm chốt ở Chặng 1 và Chặng 2. Mục 4, 5, 6 điền sau khi dựng prototype và test.
 
 ## 1. Case của nhóm
 
