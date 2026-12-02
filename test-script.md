@@ -63,10 +63,13 @@ Thử xong một option (hoặc hết khoảng 4 phút):
 2. Vẫn kẹt sau khoảng 30 giây: ghi vào phiếu **"Không hoàn thành"** kèm chỗ bị kẹt và lời tester nói, rồi chuyển sang option tiếp theo.
 3. Không giải thích cách làm. Chỗ tester kẹt là dữ liệu quan trọng, không phải lỗi của tester.
 
-### 3d. Phần giao diện trang trí không bấm được
+### 3d. Phần giao diện chung không thuộc option
 
-Khung chung có một số phần chỉ để trang trí, bấm vào không có tác dụng: **ô tìm kiếm, dải chọn ngày, nút "+", nút chuông, thanh điều hướng dưới đáy**.
+Khung chung có những phần chỉ để dựng bối cảnh điện thoại, không thuộc cơ chế A/B/C:
+- **Bấm vào không có tác dụng:** ô tìm kiếm, thanh tab dưới đáy (Ghi chú, Việc, Nhắc, Cài đặt).
+- **Bấm được:** nút chọn ngày ("Thứ Tư, 2 tháng 12") mở lịch tháng. Bản thử chỉ có ghi chú ngày 2/12, chọn ngày khác sẽ báo "Không có ghi chú nào ngày …".
 
+Cách xử lý:
 - Tester bấm vào những phần này: **không giải thích**, cứ quan sát tiếp.
 - Ghi vào phiếu ở dòng riêng **"Nhiễu giao diện chung"**, **không tính** vào First Action hay Hesitation của option đang thử. Đây là phần giống nhau ở cả A, B, C, không phản ánh cơ chế.
 - Nếu nhiều tester bị vướng ở đây thì đưa vào phần tổng hợp như một vấn đề của khung chung.
