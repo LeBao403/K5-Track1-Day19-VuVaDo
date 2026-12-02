@@ -13,7 +13,9 @@
 ## Trước phiên test
 
 - **Chạy thử kịch bản một lượt trong nhóm** (sau khi đủ A, B, C): một người làm tester, một người đọc kịch bản từ đầu đến cuối. Sửa chỗ nào đọc lên thấy vướng, nhiệm vụ không hợp với option nào, hoặc nút nào chưa chạy.
-- Mở sẵn link Trang bắt đầu trên thiết bị cho tester dùng, bấm "Làm lại từ đầu".
+- Mở sẵn link Trang bắt đầu trên thiết bị cho tester dùng, bấm "Làm lại từ đầu":
+  https://lebao403.github.io/K5-Track1-Day19-VuVaDo/prototype/index.html
+  (Link của từng option xem trong `prototype-link.md`.)
 - Mở sẵn phiếu `prototype-feedback-<MãHV>.md` của mình.
 - Chuẩn bị app ghi âm trên điện thoại, pin trên 30%.
 
