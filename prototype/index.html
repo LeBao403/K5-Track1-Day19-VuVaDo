@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghi chú hôm nay · Prototype</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="app">
+    <div class="topbar" id="topbar"></div>
+
+    <div class="card">
+      <b>Tình huống</b>
+      <p class="muted" style="margin:6px 0 0">Bây giờ là tối thứ Tư. Hôm nay bạn đã ghi vội 7 thứ trong lúc học và làm dự án. Hãy dùng từng phương án bên dưới để chắc chắn bạn không bỏ sót việc cần làm nào và biết hạn của từng việc.</p>
+    </div>
+
+    <div class="section-title">Chọn phương án để thử</div>
+    <div class="row">
+      <a class="btn btn-primary" href="option-a.html">Phương án A</a>
+      <a class="btn btn-primary" href="option-b.html">Phương án B</a>
+      <a class="btn btn-primary" href="option-c.html">Phương án C</a>
+    </div>
+
+    <div class="section-title">Ghi chú trong ngày</div>
+    <div id="notes"></div>
+  </div>
+
+  <script src="fixture.js"></script>
+  <script src="common.js"></script>
+  <script>
+    renderTopbar("topbar", "");
+    renderNotes("notes");
+  </script>
+</body>
+</html>

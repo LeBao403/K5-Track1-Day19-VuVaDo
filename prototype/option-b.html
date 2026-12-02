@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phương án B · Prototype</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+<!--
+  THÔNG TIN KIỂM THỬ: OPTION B (Cuối ngày rà cùng AI) · phụ trách: Nguyễn Thế Văn
+  (Ghi chú cho người điều phối, tester không nhìn thấy.)
+  Kỳ vọng hành vi của tester:
+  Điểm nóng cần quan sát:
+  Những thứ CẤM giải thích:
+-->
+  <div class="app">
+    <div class="topbar" id="topbar"></div>
+
+    <!-- MÀN HÌNH 1: BỐI CẢNH CHUNG (không sửa phần này để giữ 70% giống nhau) -->
+    <div class="section-title">Ghi chú trong ngày</div>
+    <div id="notes"></div>
+
+    <!-- MÀN HÌNH 2 và 3: TƯƠNG TÁC THEN CHỐT và KẾT QUẢ (phần riêng của Option B) -->
+    <div id="critical">
+      <div class="placeholder">Khu vực tương tác then chốt của Phương án B<br>(Nguyễn Thế Văn dựng)</div>
+    </div>
+  </div>
+
+  <div class="footer"><div class="inner">
+    <a class="btn" href="index.html">Về trang chọn phương án</a>
+    <button class="btn-danger" onclick="resetPrototype()">Làm lại từ đầu</button>
+  </div></div>
+
+  <script src="fixture.js"></script>
+  <script src="common.js"></script>
+  <script>
+    renderTopbar("topbar", "Phương án B");
+    renderNotes("notes");
+    // Code riêng của Option B viết bên dưới. Dữ liệu: window.FIXTURE.notes, window.FIXTURE.aiTasks
+  </script>
+</body>
+</html>

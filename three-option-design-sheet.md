@@ -1,0 +1,74 @@
+# Three-Option Design Sheet · Case 5: Gom việc từ ghi chú
+
+> Bản nháp trước buổi học, nhóm chốt lại ở Chặng 2 và Chặng 3.
+
+## 1. Hypothesis Problem làm điểm tựa
+
+Xem [README mục 2](README.md#2-hypothesis-problem). Cả 3 option cùng giải đúng bài toán này, cho cùng một người dùng, trong cùng một tình huống.
+
+## 2. Comparison Contract
+
+### 2.1. 70% giữ nguyên cho cả A, B, C
+
+| Thành phần | Quyết định chung |
+| :--- | :--- |
+| Target User | Sinh viên hay ghi vội việc cần làm vào chỗ tiện nhất (ảnh chụp, note, ghi âm) khi đang bận |
+| Situation | Tối thứ Tư 2/12, cuối một ngày học và làm dự án. Trong ngày đã ghi vội 7 ghi chú đủ loại, trong đó có việc do nhóm trưởng và mentor giao |
+| Task | Từ các ghi chú trong ngày, tạo được danh sách những việc cần làm, mỗi việc có hạn |
+| Desired Outcome | Không sót việc nào có hạn; ghi chú không phải việc (mua đồ, link để đọc, ý tưởng vu vơ) không lọt vào danh sách; biết rõ việc nào chưa có hạn |
+| Content / Data Fixture | Cùng một bộ 7 ghi chú mẫu trong `prototype/fixture.js` (bảng dưới) |
+
+**Bộ dữ liệu mẫu dùng chung (7 ghi chú trong ngày 2/12):**
+
+| # | Giờ | Định dạng | Nội dung | Là việc cần làm? | Hạn |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| 1 | 08:40 | Ảnh chụp tin nhắn nhóm | Nhóm trưởng: "Sửa lại giao diện trang đăng nhập cho chạy được trên điện thoại nhé, thứ 6 demo với thầy" | Có, người khác giao | Thứ Sáu 4/12 |
+| 2 | 10:15 | Note chữ | "Mentor góp ý spec: tách thành 2 phần, thêm ví dụ input/output. Gửi lại trước buổi mentoring thứ Hai" | Có, người khác giao | Thứ Hai 7/12 |
+| 3 | 12:30 | Ghi âm 0:18 | "Nhớ đóng tiền ký túc xá trước ngày 5, trễ là bị phạt 50 nghìn" | Có | 5/12 |
+| 4 | 14:05 | Note chữ | "Sữa, trứng, mì gói" | Không, danh sách mua đồ | |
+| 5 | 15:20 | Link tự gửi | "Bài: 10 cách đọc tài liệu kỹ thuật nhanh hơn" | Không, để đọc sau | |
+| 6 | 16:45 | Ảnh chụp bảng lớp | "Bài tập chương 3: câu 2, 5, 7. Nộp trên LMS" | Có | Không ghi hạn (AI phải báo không chắc) |
+| 7 | 21:10 | Note chữ | "Ý tưởng: app nhắc uống nước theo giờ học" | Không, ý tưởng vu vơ | |
+
+Ghi chú 1 và 2 dựa trên chuyện P3 kể ở ngày 17 (việc nhóm trưởng giao, góp ý của mentor). Ghi chú 4, 5, 7 là loại ghi chú kiến thức hoặc vu vơ mà P1, P2 kể, dùng để kiểm tra việc lọc nhiễu.
+
+**Kết quả AI dựng sẵn (canned output, dùng chung cho B và C):** AI nhận đúng 4 việc (#1, #2, #3, #6), nhưng **cố ý sai 2 chỗ** để kiểm tra người dùng có phát hiện và sửa không:
+- Đưa nhầm #4 (mua đồ) vào danh sách, độ tự tin thấp.
+- #6 không có hạn: AI ghi "Chưa rõ hạn" và cảnh báo người dùng kiểm tra.
+
+### 2.2. 30% khác nhau giữa A, B, C
+
+| Tiêu chí | Option A: Tự đánh dấu khi ghi | Option B: Cuối ngày rà cùng AI | Option C: AI tự gom và nhắc |
+| :--- | :--- | :--- | :--- |
+| Solution Mechanism | Người dùng tự phân loại: đánh dấu ghi chú nào là việc và chọn hạn | AI soạn danh sách nháp khi được gọi; người dùng duyệt từng mục trước khi lưu | AI tự quét mỗi tối, tự tạo danh sách và đặt nhắc; người dùng xem lại sau |
+| User Action | Đánh dấu từng ghi chú là việc, chọn hạn; có thể bấm hỏi AI gợi ý hạn | Bấm "Rà việc hôm nay", xem từng mục kèm ghi chú gốc, chọn Giữ, Sửa hoặc Bỏ, rồi bấm Lưu | Mở thông báo, xem danh sách đã tạo, sửa hoặc bỏ mục sai, hoặc hoàn tác toàn bộ |
+| AI Action | Chỉ gợi ý hạn cho một ghi chú khi được hỏi; không tự phân loại | Đọc 7 ghi chú, đề xuất danh sách việc kèm hạn, trích dẫn nguồn và độ tự tin; không lưu gì khi chưa được duyệt | Đọc 7 ghi chú, tự tạo danh sách, tự đặt nhắc, gửi thông báo kèm nguồn |
+| Trigger | Người dùng chủ động, ngay lúc xem ghi chú | Người dùng bấm nút | AI tự chạy lúc 21:30 |
+| Primary Trade-off | Chắc chắn đúng ý người dùng, nhưng tốn công và phụ thuộc người dùng tự nhớ đánh dấu | Cân bằng giữa công sức và kiểm soát, nhưng người dùng phải nhớ bấm rà | Không tốn công, không phụ thuộc trí nhớ, nhưng AI có thể đưa nhầm hoặc bỏ sót việc và người dùng ít kiểm soát |
+
+## 3. Distance Check
+
+- **A khác B ở chỗ:** ở A, người dùng tự quyết định ghi chú nào là việc và AI không đoán. Ở B, AI đoán trước toàn bộ danh sách, người dùng chỉ duyệt kết quả của AI.
+- **B khác C ở chỗ:** ở B, không có gì được lưu hay nhắc khi người dùng chưa bấm gọi và chưa duyệt. Ở C, AI tự chạy, tự lưu và tự đặt nhắc trước, người dùng kiểm tra sau.
+- **A khác C ở chỗ:** A phụ thuộc vào việc người dùng tự nhớ phân loại. C không cần người dùng làm gì nhưng chuyển rủi ro sang việc AI nhận sai hoặc bỏ sót.
+
+## 4. Human–AI Design Pass
+
+### 4.1. Điểm tương tác then chốt (chung cho cả 3 option)
+
+**Khoảnh khắc biến 7 ghi chú trong ngày thành danh sách việc có hạn**, và người dùng quyết định danh sách đó có đúng không.
+
+### 4.2. Human–AI Decision Table
+
+*(Mỗi người điền cột option của mình ở Chặng 3, cả nhóm rà chung.)*
+
+| Trụ cột | Option A (Thịnh) | Option B (Văn) | Option C (Bảo) |
+| :--- | :--- | :--- | :--- |
+| 1. Expectation: người dùng hiểu năng lực và giới hạn của AI bằng cách nào? | | | |
+| 2. Role & Agency: AI Act, Ask hay Don't Act ở thời điểm then chốt? Vì sao? | | | |
+| 3. Evidence: căn cứ trích dẫn và độ bất định được hiển thị ra sao? | | | |
+| 4. Control & Recovery: người dùng sửa, hoàn tác, dừng và phục hồi khi AI sai bằng cách nào? | | | |
+
+**Cái giá khi AI sai (chung):** bỏ sót việc do người khác giao thì người dùng trễ hạn và ảnh hưởng tới người giao (như P3 ở ngày 17). Đưa nhầm ghi chú vu vơ vào danh sách thì danh sách nhiễu, người dùng mất niềm tin. Lỗi bỏ sót khó nhìn thấy hơn lỗi đưa nhầm.
+
+**Dữ liệu và quyền riêng tư:** AI đọc toàn bộ ghi chú cá nhân, kể cả ảnh và ghi âm. Option nào cho AI đọc tự động (C) cần nói rõ điều này và cho phép tắt.
