@@ -8,23 +8,60 @@
 </head>
 <body>
 <!--
-  THÔNG TIN KIỂM THỬ: OPTION B (Cuối ngày rà cùng AI) · phụ trách: Nguyễn Thế Văn
+  THÔNG TIN KIỂM THỬ: OPTION B (Cuối ngày rà cùng AI · lướt từng thẻ) · phụ trách: Nguyễn Thế Văn
   (Ghi chú cho người điều phối, tester không nhìn thấy.)
   Kỳ vọng hành vi của tester:
+    - Tự bấm "Rà việc hôm nay", xem lần lượt 5 thẻ, mỗi thẻ chọn Giữ / Sửa / Bỏ.
+    - Bỏ thẻ "Mua sữa, trứng, mì gói"; Sửa để đặt hạn bài tập chương 3.
+    - Ở bảng tổng kết, kiểm tra lại rồi bấm Lưu.
   Điểm nóng cần quan sát:
+    - Mỗi thẻ có mở ghi chú gốc không, hay bấm Giữ liên tục cho nhanh.
+    - Có dùng Hoàn tác, "← Thẻ trước" hoặc nút Đổi ở bảng tổng kết để sửa quyết định không.
+    - Có xem "Ghi chú AI bỏ qua" ở bảng tổng kết không; có dùng "Dừng rà" không.
   Những thứ CẤM giải thích:
+    - Ý nghĩa nhãn độ tự tin, viền vàng, bảng tổng kết, mục "Ghi chú AI bỏ qua", nút "Dừng rà".
 -->
   <div class="app">
     <div class="topbar" id="topbar"></div>
 
-    <!-- MÀN HÌNH 1: BỐI CẢNH CHUNG (không sửa phần này để giữ 70% giống nhau) -->
-    <div class="section-title">Ghi chú trong ngày</div>
-    <div id="notes"></div>
+    <!-- MÀN HÌNH 1: BỐI CẢNH CHUNG + NÚT GỌI AI -->
+    <section id="screen-context">
+      <div id="stopped-msg" class="ok hidden" role="status" style="margin-bottom:var(--sp-3)">Đã dừng rà. Chưa có gì được lưu, 7 ghi chú gốc vẫn nguyên.</div>
+      <div class="card">
+        <b>Cuối ngày rồi</b>
+        <p class="muted" style="margin:var(--sp-1) 0 var(--sp-3);font-size:var(--fs-sm)">AI đọc 7 ghi chú hôm nay và soạn nháp danh sách việc. AI có thể nhầm hoặc sót. Chưa có gì được lưu cho tới khi bạn bấm Lưu.</p>
+        <button class="btn-primary" onclick="startReview()">Rà việc hôm nay</button>
+      </div>
+      <div class="section-title">Ghi chú trong ngày</div>
+      <div id="notes"></div>
+    </section>
 
-    <!-- MÀN HÌNH 2 và 3: TƯƠNG TÁC THEN CHỐT và KẾT QUẢ (phần riêng của Option B) -->
-    <div id="critical">
-      <div class="placeholder">Khu vực tương tác then chốt của Phương án B<br>(Nguyễn Thế Văn dựng)</div>
-    </div>
+    <!-- ĐANG XỬ LÝ -->
+    <section id="screen-loading" class="hidden">
+      <div class="card" role="status" aria-live="polite">AI đang đọc 7 ghi chú…</div>
+    </section>
+
+    <!-- MÀN HÌNH 2: TƯƠNG TÁC THEN CHỐT · LƯỚT TỪNG THẺ, RỒI TỔNG KẾT -->
+    <section id="screen-review" class="hidden">
+      <div class="row" style="justify-content:space-between;margin-bottom:var(--sp-1)">
+        <b>Bản nháp của AI</b>
+        <span class="badge badge-ai">Chưa lưu</span>
+      </div>
+      <div class="row" style="justify-content:space-between;margin-bottom:var(--sp-2)">
+        <span class="muted" id="review-step" style="font-size:var(--fs-sm)"></span>
+        <button class="btn-small btn-danger" onclick="stopReview()">Dừng rà</button>
+      </div>
+      <div id="review-body" aria-live="polite"></div>
+      <p><a href="#" onclick="showScreen('screen-context');return false">← Xem lại 7 ghi chú gốc</a></p>
+    </section>
+
+    <!-- MÀN HÌNH 3: KẾT QUẢ -->
+    <section id="screen-done" class="hidden">
+      <b>Danh sách việc của bạn</b>
+      <div id="done-summary" style="margin:var(--sp-2) 0"></div>
+      <div id="done-list"></div>
+      <p><a href="#" onclick="showScreen('screen-review');return false">← Quay lại sửa</a></p>
+    </section>
   </div>
 
   <div class="footer"><div class="inner">
@@ -34,10 +71,109 @@
 
   <script src="fixture.js"></script>
   <script src="common.js"></script>
+  <script src="option-b-shared.js"></script>
   <script>
     renderTopbar("topbar", "Phương án B");
     renderNotes("notes");
-    // Code riêng của Option B viết bên dưới. Dữ liệu: window.FIXTURE.notes, window.FIXTURE.aiTasks
+
+    var aiCount = tasks.length;
+    var idx = 0;            // card being reviewed; >= aiCount means summary
+    var lastDropped = null; // id of the card just dropped, for the on-card undo
+
+    function startReview() {
+      document.getElementById("stopped-msg").classList.add("hidden");
+      startScan();
+    }
+    // "Dừng rà": discard the whole draft, save nothing.
+    function stopReview() {
+      resetDraft(); idx = 0; lastDropped = null;
+      showScreen("screen-context");
+      document.getElementById("stopped-msg").classList.remove("hidden");
+    }
+
+    function decide(d) {
+      var t = tasks[idx];
+      t.decision = d;
+      lastDropped = d === "drop" ? t.id : null;
+      idx++; renderReview();
+    }
+    function undoDrop() {
+      var i = tasks.findIndex(function (t) { return t.id === lastDropped; });
+      if (i < 0) return;
+      tasks[i].decision = null; idx = i; lastDropped = null; renderReview();
+    }
+    function prevCard() { if (idx > 0) { idx--; lastDropped = null; renderReview(); } }
+    function flip(id) { var t = findTask(id); t.decision = t.decision === "keep" ? "drop" : "keep"; lastDropped = null; renderReview(); }
+    // Editing a single card keeps it and moves on to the next card.
+    var baseSaveEdit = saveEdit;
+    saveEdit = function (id) {
+      var onCard = idx < aiCount && tasks[idx].id === id;
+      baseSaveEdit(id);
+      lastDropped = null;
+      if (onCard) { idx++; renderReview(); }
+    };
+
+    function dots() {
+      return '<div class="row" aria-hidden="true" style="gap:var(--sp-1);margin-bottom:var(--sp-3)">' +
+        tasks.slice(0, aiCount).map(function (t, i) {
+          var bg = i === idx ? 'var(--primary)' : (t.decision === "keep" ? 'var(--ok-line)' : (t.decision === "drop" ? 'var(--danger)' : 'var(--line)'));
+          return '<span style="flex:1;height:var(--sp-1);border-radius:var(--radius-pill);background:' + bg + '"></span>';
+        }).join("") + '</div>';
+    }
+
+    function undoBar() {
+      if (!lastDropped) return '';
+      return '<div class="card task removed"><div class="undo-bar"><span>Đã bỏ: ' + esc(findTask(lastDropped).task) + '</span>' +
+        '<button class="btn-small" onclick="undoDrop()">Hoàn tác</button></div></div>';
+    }
+
+    function cardView() {
+      var t = tasks[idx];
+      var prior = t.decision
+        ? '<div class="muted" style="font-size:var(--fs-sm);margin-top:var(--sp-2)">Bạn đã chọn: <b>' + (t.decision === "keep" ? 'Giữ' : 'Bỏ') + '</b></div>' : '';
+      var actions = t.editing ? editFormHtml(t)
+        : '<div class="row" style="margin-top:var(--sp-3)">' +
+            '<button class="btn-primary" onclick="decide(\'keep\')">Giữ</button>' +
+            '<button onclick="startEdit(\'' + t.id + '\')">Sửa</button>' +
+            '<button class="btn-danger" onclick="decide(\'drop\')">Bỏ</button></div>';
+      return dots() + undoBar() +
+        '<div class="card task' + (t.confidence === "thấp" ? ' low' : '') + '">' +
+          '<div class="head"><div class="name">' + esc(t.task) + '</div>' + badgeHtml(t) + '</div>' +
+          fromHtml(t) + dueHtml(t) + sourceHtml(t.source) + prior + actions + '</div>' +
+        (idx > 0 ? '<button class="btn-small" onclick="prevCard()">← Thẻ trước</button>' : '');
+    }
+
+    function summaryRow(t) {
+      if (t.editing) return '<div class="card task"><div class="name">' + esc(t.task) + '</div>' + editFormHtml(t) + '</div>';
+      var keep = t.decision === "keep";
+      return '<div class="card task' + (keep ? '' : ' removed') + '">' +
+        '<div class="head"><div class="name">' + esc(t.task) + '</div>' +
+          '<span class="badge ' + (keep ? 'badge-high' : 'badge-user') + '">' + (keep ? 'Giữ' : 'Bỏ') + '</span></div>' +
+        (keep ? dueHtml(t) : '') +
+        '<div class="row" style="margin-top:var(--sp-2)">' +
+          '<button class="btn-small" onclick="flip(\'' + t.id + '\')">' + (keep ? 'Đổi thành Bỏ' : 'Đổi thành Giữ') + '</button>' +
+          (keep ? '<button class="btn-small" onclick="startEdit(\'' + t.id + '\')">Sửa</button>' : '') +
+        '</div></div>';
+    }
+
+    function summaryView() {
+      var kept = tasks.filter(function (t) { return t.decision === "keep"; }).length;
+      return dots() + undoBar() +
+        '<p class="muted" style="margin:0 0 var(--sp-3);font-size:var(--fs-sm)">Kiểm tra lại các quyết định trước khi lưu.</p>' +
+        tasks.map(summaryRow).join("") +
+        '<div class="section-title">Ghi chú AI bỏ qua</div>' +
+        '<p class="muted" style="margin:0 0 var(--sp-2);font-size:var(--fs-sm)">AI không coi những ghi chú này là việc cần làm.</p>' +
+        ignoredHtml() +
+        '<div class="card" style="margin-top:var(--sp-4)"><div class="row" style="justify-content:space-between">' +
+          '<button class="btn-small" onclick="idx=0;lastDropped=null;renderReview()">Duyệt lại từ đầu</button>' +
+          '<button class="btn-primary" onclick="saveList()">Lưu ' + kept + ' việc</button></div></div>';
+    }
+
+    function renderReview() {
+      var summary = idx >= aiCount;
+      document.getElementById("review-step").textContent = summary ? "Tổng kết" : "Mục " + (idx + 1) + "/" + aiCount;
+      document.getElementById("review-body").innerHTML = summary ? summaryView() : cardView();
+    }
   </script>
 </body>
 </html>
