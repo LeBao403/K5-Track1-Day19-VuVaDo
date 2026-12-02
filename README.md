@@ -53,6 +53,14 @@ Chi tiết cơ chế, Comparison Contract, Distance Check và Human–AI Decisio
 
 ### Lê Quân Bảo (2A202603888)
 
+**Option phụ trách:** Option C, AI tự gom và nhắc (mức tự trị cao).
+
+**Đóng góp vào Human–AI Decision Table:** mình điền cột Option C. Vì C cho AI tự hành động nhiều nhất, mình chọn **Act** cho việc có hạn rõ (tự tạo việc và đặt nhắc) nhưng **Ask** với việc chưa rõ hạn (vẫn tạo, không đặt nhắc), và **Don't Act** với ghi chú gốc. Lỗi bỏ sót là lỗi khó nhìn thấy nhất, cũng là lỗi P3 gặp ở ngày 17, nên mình thêm mục **"Ghi chú AI bỏ qua"** kèm nút "Thêm thành việc". Phần kiểm soát làm mạnh nhất trong 3 option: Sửa, Bỏ có hoàn tác, "Hoàn tác tất cả", công tắc tắt tự quét và chọn nguồn AI được đọc.
+
+**Phần làm chung:** mình tạo repo và khung bài, soạn bản nháp giả thuyết vấn đề, Insight Summary từ 3 Interview Record ngày 17, mô tả 3 option, Comparison Contract và Distance Check để nhóm rà và chốt ở Chặng 1–3. Mình dựng bộ 7 ghi chú mẫu cùng kết quả AI dựng sẵn có 2 lỗi cố ý để kiểm tra người dùng có phát hiện và sửa không, soạn kịch bản test (có thêm bước xin ghi âm) và bật GitHub Pages để tester mở prototype bằng link.
+
+**Hỗ trợ đồng đội:** mình dựng khung prototype dùng chung và template để Thịnh và Văn dựng Option A, B trên cùng dữ liệu và giao diện. Mình đề nghị làm lại giao diện theo một design system có sẵn (shadcn/ui) để 3 option nhìn thống nhất, và khôi phục cột C trong bảng 4 trụ cột khi bị mất lúc merge.
+
 ## 5. Dữ liệu kiểm thử và bài học
 
 *(Điền sau Chặng 6.)*
