@@ -11,20 +11,81 @@
   THÔNG TIN KIỂM THỬ: OPTION C (AI tự gom và nhắc) · phụ trách: Lê Quân Bảo
   (Ghi chú cho người điều phối, tester không nhìn thấy.)
   Kỳ vọng hành vi của tester:
+    - Tự bấm vào thông báo 21:30 để xem danh sách AI đã tạo.
+    - Nhận ra mục "Sữa, trứng, mì gói" (độ tự tin thấp, viền vàng) không phải việc và bấm Bỏ.
+    - Nhận ra bài tập chương 3 "Chưa rõ hạn" và bấm Sửa để đặt hạn.
   Điểm nóng cần quan sát:
+    - Có đọc nhãn độ tự tin, có bấm mở ghi chú gốc không, hay lướt qua và tin luôn.
+    - Có kéo xuống mục "Ghi chú AI bỏ qua" để kiểm tra AI có bỏ sót không.
+    - Có dùng Hoàn tác (từng mục hoặc "Hoàn tác tất cả") hay công tắc tắt tự quét không.
+    - Phản ứng khi biết AI đã tự đặt nhắc mà mình chưa duyệt.
   Những thứ CẤM giải thích:
+    - Ý nghĩa nhãn độ tự tin, viền vàng, mục "Ghi chú AI bỏ qua", nút "Thêm thành việc", công tắc "Tự quét mỗi tối".
 -->
   <div class="app">
     <div class="topbar" id="topbar"></div>
 
-    <!-- MÀN HÌNH 1: BỐI CẢNH CHUNG (không sửa phần này để giữ 70% giống nhau) -->
-    <div class="section-title">Ghi chú trong ngày</div>
-    <div id="notes"></div>
+    <!-- MÀN HÌNH 1: BỐI CẢNH CHUNG + THÔNG BÁO CỦA AI -->
+    <section id="screen-context">
+      <button class="notif" onclick="showScreen('screen-list')">
+        <div class="small">Ghi chú · 21:30</div>
+        <b>Đã tạo 5 việc và đặt nhắc từ 7 ghi chú hôm nay</b>
+        <div>2 mục cần bạn xem lại. Bấm để xem.</div>
+      </button>
 
-    <!-- MÀN HÌNH 2 và 3: TƯƠNG TÁC THEN CHỐT và KẾT QUẢ (phần riêng của Option C) -->
-    <div id="critical">
-      <div class="placeholder">Khu vực tương tác then chốt của Phương án C<br>(Lê Quân Bảo dựng)</div>
-    </div>
+      <div class="panel">
+        <b>Tự gom việc mỗi tối: đang bật</b><br>
+        Mỗi tối 21:30, AI đọc ghi chú chữ, ảnh và ghi âm trong ngày để tạo việc và đặt nhắc. AI có thể nhận nhầm hoặc bỏ sót, hãy xem lại danh sách.
+      </div>
+
+      <div class="section-title">Ghi chú trong ngày</div>
+      <div id="notes"></div>
+    </section>
+
+    <!-- MÀN HÌNH 2: TƯƠNG TÁC THEN CHỐT · XEM LẠI VIỆC AI ĐÃ TẠO -->
+    <section id="screen-list" class="hidden">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <b>Việc AI đã tạo tối nay</b>
+        <span class="badge badge-ai">Do AI tạo tự động</span>
+      </div>
+      <p class="muted" style="margin:0 0 10px;font-size:13px">Nhắc đã được đặt sẵn cho các việc có hạn. Bạn có thể sửa, bỏ hoặc hoàn tác.</p>
+
+      <div id="task-list"></div>
+
+      <div class="section-title">Ghi chú AI bỏ qua</div>
+      <p class="muted" style="margin:0 0 8px;font-size:13px">AI không coi những ghi chú này là việc cần làm.</p>
+      <div id="ignored-list"></div>
+
+      <div class="section-title">Cài đặt</div>
+      <div class="card">
+        <label class="row"><input type="checkbox" id="auto-scan" checked onchange="toggleAutoScan()"> <b>Tự quét mỗi tối</b></label>
+        <div class="muted" style="font-size:13px;margin:6px 0">AI được đọc:</div>
+        <label class="row"><input type="checkbox" checked> Ghi chú chữ</label>
+        <label class="row"><input type="checkbox" checked> Ảnh chụp</label>
+        <label class="row"><input type="checkbox" checked> Ghi âm</label>
+        <div id="auto-scan-msg" class="ok hidden" style="margin-top:8px">Đã tắt. Từ tối mai AI sẽ không tự tạo việc nữa.</div>
+      </div>
+
+      <div class="row" style="justify-content:space-between;margin-top:10px">
+        <button class="btn-danger" onclick="undoAll()">Hoàn tác tất cả</button>
+        <button class="btn-primary" onclick="showScreen('screen-done')">Xong</button>
+      </div>
+      <p style="margin-top:12px"><a href="#" onclick="showScreen('screen-context');return false">← Xem lại 7 ghi chú gốc</a></p>
+    </section>
+
+    <!-- MÀN HÌNH 3: KẾT QUẢ -->
+    <section id="screen-done" class="hidden">
+      <b>Danh sách việc của bạn</b>
+      <div id="done-summary" style="margin:8px 0"></div>
+      <div id="done-list"></div>
+      <p><a href="#" onclick="showScreen('screen-list');return false">← Quay lại sửa</a></p>
+    </section>
+
+    <!-- Trạng thái sau khi hoàn tác tất cả -->
+    <section id="screen-undone" class="hidden">
+      <div class="ok">Đã xoá toàn bộ việc và nhắc AI tạo tối nay. 7 ghi chú gốc vẫn giữ nguyên.</div>
+      <p><a href="#" onclick="showScreen('screen-context');return false">← Xem 7 ghi chú gốc để tự làm</a></p>
+    </section>
   </div>
 
   <div class="footer"><div class="inner">
@@ -37,7 +98,102 @@
   <script>
     renderTopbar("topbar", "Phương án C");
     renderNotes("notes");
-    // Code riêng của Option C viết bên dưới. Dữ liệu: window.FIXTURE.notes, window.FIXTURE.aiTasks
+
+    // Giờ nhắc AI tự đặt cho việc có hạn rõ (việc chưa rõ hạn thì không đặt nhắc)
+    var REMINDERS = { t1: "20:00 thứ Năm 3/12", t2: "20:00 Chủ nhật 6/12", t3: "20:00 thứ Sáu 4/12" };
+    // Lý do AI bỏ qua các ghi chú không thành việc
+    var IGNORE_REASON = { n5: "Link để đọc, không có việc cụ thể", n7: "Ý tưởng, không có việc cụ thể" };
+
+    var tasks = window.FIXTURE.aiTasks.map(function (t) {
+      return { id: t.id, source: t.source, task: t.task, due: t.due, dueKnown: t.dueKnown,
+               confidence: t.confidence, from: t.from, origin: "ai",
+               reminder: REMINDERS[t.id] || "", removed: false, editing: false };
+    });
+    var usedSources = tasks.map(function (t) { return t.source; });
+    var ignored = window.FIXTURE.notes.filter(function (n) { return usedSources.indexOf(n.id) < 0; });
+
+    function showScreen(id) {
+      ["screen-context", "screen-list", "screen-done", "screen-undone"].forEach(function (s) {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+      if (id === "screen-list") renderList();
+      if (id === "screen-done") renderDone();
+      window.scrollTo(0, 0);
+    }
+
+    function taskCard(t) {
+      if (t.removed) {
+        return '<div class="card task removed"><div class="undo-bar"><span>Đã bỏ: ' + t.task + '</span>' +
+          '<button class="btn-small" onclick="restore(\'' + t.id + '\')">Hoàn tác</button></div></div>';
+      }
+      var due = t.dueKnown && t.due
+        ? '<div class="due">Hạn: <b>' + t.due + '</b>' + (t.reminder ? ' · 🔔 Nhắc ' + t.reminder : ' · Chưa đặt nhắc') + '</div>'
+        : '<div class="warn" style="margin-top:6px">Chưa rõ hạn, bạn đặt hạn giúp. Chưa đặt nhắc.</div>';
+      var badge = t.origin === "ai" ? confidenceBadge(t.confidence) : '<span class="badge badge-user">Bạn tự thêm</span>';
+      var from = t.from ? '<div class="muted" style="font-size:13px">' + t.from + '</div>' : '';
+      var form = t.editing
+        ? '<div class="edit-form">' +
+            '<input id="name-' + t.id + '" value="' + t.task.replace(/"/g, '&quot;') + '" aria-label="Tên việc">' +
+            '<input id="due-' + t.id + '" value="' + (t.due || '') + '" placeholder="Hạn, ví dụ: Thứ Sáu 4/12" aria-label="Hạn">' +
+            '<div class="row"><button class="btn-small btn-primary" onclick="saveEdit(\'' + t.id + '\')">Lưu</button>' +
+            '<button class="btn-small" onclick="cancelEdit(\'' + t.id + '\')">Huỷ</button></div></div>'
+        : '<div class="row" style="margin-top:8px"><button class="btn-small" onclick="startEdit(\'' + t.id + '\')">Sửa</button>' +
+            '<button class="btn-small btn-danger" onclick="removeTask(\'' + t.id + '\')">Bỏ</button></div>';
+      return '<div class="card task' + (t.confidence === "thấp" && t.origin === "ai" ? ' low' : '') + '">' +
+        '<div class="head"><div class="name">' + t.task + '</div>' + badge + '</div>' +
+        from + due + sourceHtml(t.source) + form + '</div>';
+    }
+
+    function renderList() {
+      document.getElementById("task-list").innerHTML = tasks.map(taskCard).join("");
+      document.getElementById("ignored-list").innerHTML = ignored.length ? ignored.map(function (n) {
+        return '<div class="card"><div class="muted" style="font-size:12px">' + n.time + ' · ' + n.typeLabel + '</div>' +
+          '<div>' + n.content + '</div>' +
+          '<div class="muted" style="font-size:13px;margin-top:4px">Lý do: ' + (IGNORE_REASON[n.id] || "Không giống việc cần làm") + '</div>' +
+          '<button class="btn-small" style="margin-top:6px" onclick="addFromIgnored(\'' + n.id + '\')">Thêm thành việc</button></div>';
+      }).join("") : '<p class="muted">Không còn ghi chú nào bị bỏ qua.</p>';
+    }
+
+    function find(id) { return tasks.find(function (t) { return t.id === id; }); }
+    function removeTask(id) { find(id).removed = true; renderList(); }
+    function restore(id) { find(id).removed = false; renderList(); }
+    function startEdit(id) { find(id).editing = true; renderList(); }
+    function cancelEdit(id) { find(id).editing = false; renderList(); }
+    function saveEdit(id) {
+      var t = find(id);
+      t.task = document.getElementById("name-" + id).value.trim() || t.task;
+      var due = document.getElementById("due-" + id).value.trim();
+      t.due = due; t.dueKnown = !!due;
+      t.reminder = due ? ("20:00 ngày trước hạn (" + due + ")") : "";
+      t.editing = false; renderList();
+    }
+    function addFromIgnored(noteId) {
+      var n = findNote(noteId);
+      tasks.push({ id: "u" + noteId, source: noteId, task: n.content, due: "", dueKnown: false,
+                   confidence: "", from: "", origin: "user", reminder: "", removed: false, editing: true });
+      ignored = ignored.filter(function (x) { return x.id !== noteId; });
+      renderList();
+    }
+    function undoAll() {
+      if (!confirm("Xoá toàn bộ việc và nhắc AI tạo tối nay? Ghi chú gốc vẫn giữ nguyên.")) return;
+      tasks = [];
+      showScreen("screen-undone");
+    }
+    function toggleAutoScan() {
+      document.getElementById("auto-scan-msg").classList.toggle("hidden", document.getElementById("auto-scan").checked);
+    }
+    function renderDone() {
+      var active = tasks.filter(function (t) { return !t.removed; });
+      var noDue = active.filter(function (t) { return !t.dueKnown; }).length;
+      document.getElementById("done-summary").innerHTML =
+        '<div class="' + (noDue ? 'warn' : 'ok') + '">' + active.length + ' việc' +
+        (noDue ? ', trong đó ' + noDue + ' việc chưa có hạn và chưa được nhắc.' : ', tất cả đã có hạn và nhắc.') + '</div>';
+      document.getElementById("done-list").innerHTML = active.map(function (t) {
+        return '<div class="card task"><div class="name">' + t.task + '</div>' +
+          (t.dueKnown ? '<div class="due">Hạn: <b>' + t.due + '</b>' + (t.reminder ? ' · 🔔 ' + t.reminder : '') + '</div>'
+                      : '<div class="warn" style="margin-top:6px">Chưa có hạn</div>') + '</div>';
+      }).join("");
+    }
   </script>
 </body>
 </html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system · Prototype</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    /* Chỉ dùng cho trang hướng dẫn này */
+    .ds { max-width: 760px; margin: 0 auto; padding: var(--sp-4) 14px 60px; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--sp-2); }
+    .sw { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--card); font-size: var(--fs-sm); }
+    .sw .chip { height: 44px; }
+    .sw div:last-child { padding: 6px var(--sp-2); }
+    code { font-size: var(--fs-sm); background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--card); }
+    th, td { text-align: left; padding: var(--sp-2); border-bottom: 1px solid var(--line); vertical-align: top; }
+    .demo { max-width: 420px; }
+  </style>
+</head>
+<body>
+<div class="ds">
+  <h1 style="font-size:22px;margin:0">Design system dùng chung</h1>
+  <p class="muted">Cả 3 option A, B, C dùng chung màu, chữ và thành phần dưới đây (file <code>common.css</code>). Cùng một ý nghĩa thì dùng cùng một màu và cùng một thành phần ở mọi option, để tester so sánh <b>cơ chế</b> chứ không bị phân tâm vì giao diện khác nhau.</p>
+  <p><a href="index.html">← Về trang chọn phương án</a></p>
+
+  <div class="section-title">1. Màu và ý nghĩa</div>
+  <div class="swatches" id="swatches"></div>
+  <p class="muted" style="font-size:var(--fs-sm)">Màu trạng thái có nghĩa cố định: <b>xanh lá</b> = chắc chắn hoặc đã xong · <b>tím</b> = trung bình · <b>vàng</b> = AI không chắc, cần người dùng xem · <b>đỏ</b> = bỏ hoặc xoá · <b>xanh dương</b> = hành động chính hoặc thứ do AI tạo.</p>
+
+  <div class="section-title">2. Chữ</div>
+  <div class="card">
+    <div style="font-size:var(--fs-lg);font-weight:var(--fw-bold)">Tiêu đề màn hình · --fs-lg 18px</div>
+    <div style="font-size:var(--fs-md)">Chữ thường · --fs-md 15px</div>
+    <div style="font-size:var(--fs-sm)" class="muted">Chú thích, minh chứng · --fs-sm 13px</div>
+    <div style="font-size:var(--fs-xs)" class="muted">Nhãn, giờ · --fs-xs 12px</div>
+    <div class="muted" style="font-size:var(--fs-sm);margin-top:6px">Font: Be Vietnam Pro (nếu không tải được sẽ dùng font hệ thống). Đậm dùng --fw-bold 600.</div>
+  </div>
+
+  <div class="section-title">3. Khoảng cách và bo góc</div>
+  <div class="card" style="font-size:14px">
+    Khoảng cách theo bội số 4px: <code>--sp-1</code> 4 · <code>--sp-2</code> 8 · <code>--sp-3</code> 12 · <code>--sp-4</code> 16 · <code>--sp-5</code> 24.<br>
+    Bo góc: <code>--radius-sm</code> 8px (ô nhập, thông điệp) · <code>--radius</code> 12px (thẻ) · <code>--radius-pill</code> (nhãn).
+  </div>
+
+  <div class="section-title">4. Thành phần</div>
+  <table>
+    <tr><th style="width:38%">Thành phần</th><th>Dùng khi</th></tr>
+    <tr><td><button class="btn-primary">Lưu danh sách</button><br><code>.btn-primary</code></td><td>Hành động chính của màn hình. Mỗi màn hình chỉ một nút chính</td></tr>
+    <tr><td><button>Sửa</button> <button class="btn-small">Sửa</button><br><code>button</code>, <code>.btn-small</code></td><td>Hành động phụ. Trong thẻ việc dùng bản nhỏ</td></tr>
+    <tr><td><button class="btn-small btn-danger">Bỏ</button><br><code>.btn-danger</code></td><td>Bỏ, xoá, hoàn tác tất cả. Luôn đi kèm cách hoàn tác</td></tr>
+    <tr><td><span class="badge badge-high">Độ tự tin: cao</span><br><span class="badge badge-mid">Độ tự tin: trung bình</span><br><span class="badge badge-low">Độ tự tin: thấp</span><br><code>confidenceBadge(level)</code></td><td>Độ tự tin của AI cho từng việc. Gọi hàm, không tự viết nhãn</td></tr>
+    <tr><td><span class="badge badge-ai">Do AI tạo tự động</span> <span class="badge badge-user">Bạn tự thêm</span><br><code>.badge-ai</code>, <code>.badge-user</code></td><td>Phân biệt việc do AI tạo và việc người dùng tự thêm</td></tr>
+    <tr><td><div class="warn">Chưa rõ hạn, bạn đặt hạn giúp.</div><code>.warn</code></td><td>AI không chắc hoặc thiếu thông tin, cần người dùng xử lý</td></tr>
+    <tr><td><div class="ok">Đã lưu 4 việc.</div><code>.ok</code></td><td>Xác nhận một thao tác đã xong</td></tr>
+    <tr><td><div class="panel" style="margin:0">Một câu nói rõ AI làm gì và giới hạn.</div><code>.panel</code></td><td>Thiết lập kỳ vọng (Expectation) trước khi người dùng dùng AI</td></tr>
+    <tr><td><span class="tag">Ảnh chụp</span><br><code>.tag</code></td><td>Loại ghi chú, nhãn phụ trung tính</td></tr>
+  </table>
+
+  <div class="section-title">5. Thẻ việc mẫu</div>
+  <div class="demo" id="demo"></div>
+  <p class="muted" style="font-size:var(--fs-sm)">Thẻ thường · thẻ AI không chắc (<code>.task.low</code>, viền vàng) · thẻ vừa bị bỏ (<code>.task.removed</code> + <code>.undo-bar</code>). Minh chứng dùng <code>sourceHtml(noteId)</code>, bấm vào để xem ghi chú gốc.</p>
+
+  <div class="section-title">6. Thông báo hệ thống</div>
+  <div class="demo">
+    <button class="notif"><div class="small">Ghi chú · 21:30</div><b>Tiêu đề thông báo</b><div>Một dòng mô tả.</div></button>
+  </div>
+  <p class="muted" style="font-size:var(--fs-sm)"><code>.notif</code>: dùng khi hệ thống chủ động báo cho người dùng (ví dụ AI tự chạy).</p>
+
+  <div class="section-title">7. Quy tắc</div>
+  <div class="card" style="font-size:14px">
+    <ul style="margin:0;padding-left:18px">
+      <li>Không đặt màu, cỡ chữ, khoảng cách bằng số trực tiếp trong option. Dùng biến <code>var(--...)</code> hoặc class có sẵn.</li>
+      <li>Cùng một ý nghĩa thì dùng cùng một thành phần ở cả A, B, C (ví dụ "chưa rõ hạn" luôn là <code>.warn</code>).</li>
+      <li>Không làm một option đẹp hơn hẳn các option khác.</li>
+      <li>Cần thành phần mới: báo cả nhóm rồi thêm vào <code>common.css</code>, không định nghĩa riêng trong file option.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="fixture.js"></script>
+<script src="common.js"></script>
+<script>
+  var tokens = [
+    ["--accent", "Hành động chính, do AI tạo"], ["--accent-soft", "Nền khung giải thích"],
+    ["--ok", "Chắc chắn, đã xong"], ["--ok-soft", "Nền xác nhận"],
+    ["--info", "Độ tự tin trung bình"], ["--warn", "AI không chắc, cần xem"],
+    ["--warn-soft", "Nền cảnh báo"], ["--danger", "Bỏ, xoá"],
+    ["--dark", "Thông báo hệ thống"], ["--text", "Chữ chính"],
+    ["--muted", "Chữ phụ"], ["--line", "Viền"], ["--bg", "Nền trang"], ["--card", "Nền thẻ"]
+  ];
+  document.getElementById("swatches").innerHTML = tokens.map(function (t) {
+    return '<div class="sw"><div class="chip" style="background:var(' + t[0] + ')"></div><div><code>' + t[0] + '</code><br>' + t[1] + '</div></div>';
+  }).join("");
+
+  var t = window.FIXTURE.aiTasks;
+  document.getElementById("demo").innerHTML =
+    '<div class="card task"><div class="head"><div class="name">' + t[0].task + '</div>' + confidenceBadge("cao") + '</div>' +
+      '<div class="due">Hạn: <b>' + t[0].due + '</b></div>' + sourceHtml(t[0].source) +
+      '<div class="row" style="margin-top:8px"><button class="btn-small">Sửa</button><button class="btn-small btn-danger">Bỏ</button></div></div>' +
+    '<div class="card task low"><div class="head"><div class="name">' + t[4].task + '</div>' + confidenceBadge("thấp") + '</div>' +
+      '<div class="warn" style="margin-top:6px">Chưa rõ hạn, bạn đặt hạn giúp.</div>' + sourceHtml(t[4].source) + '</div>' +
+    '<div class="card task removed"><div class="undo-bar"><span>Đã bỏ: ' + t[4].task + '</span><button class="btn-small">Hoàn tác</button></div></div>';
+</script>
+</body>
+</html>

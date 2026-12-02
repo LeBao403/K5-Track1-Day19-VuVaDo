@@ -34,3 +34,18 @@ function resetPrototype() {
   try { sessionStorage.clear(); } catch (e) {}
   window.location.reload();
 }
+
+// Nhãn độ tự tin của AI: level là "cao" / "trung bình" / "thấp".
+function confidenceBadge(level) {
+  var cls = level === "cao" ? "badge-high" : (level === "thấp" ? "badge-low" : "badge-mid");
+  return '<span class="badge ' + cls + '">Độ tự tin: ' + level + '</span>';
+}
+
+// Trích ghi chú gốc làm minh chứng. Bấm vào để mở hoặc đóng nội dung đầy đủ.
+function sourceHtml(noteId) {
+  var n = findNote(noteId);
+  if (!n) return '';
+  return '<div class="src" onclick="this.querySelector(\'.full\').classList.toggle(\'hidden\')">' +
+    'Từ ghi chú ' + n.time + ' · ' + n.typeLabel + ' (bấm để xem)' +
+    '<div class="full hidden">' + n.content + '</div></div>';
+}
