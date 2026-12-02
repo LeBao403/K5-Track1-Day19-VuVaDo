@@ -1,6 +1,6 @@
 # Kịch bản test (Chặng 5) · dùng chung cho cả 3 phiên
 
-> Bản nháp, nhóm rà lại ở Chặng 5. Mỗi phiên 20 phút, người điều phối không chạm chuột, không giải thích giao diện.
+> Cả nhóm đã rà và chốt ở Chặng 5. Mỗi phiên 20 phút, người điều phối không chạm chuột, không giải thích giao diện.
 
 ## Thứ tự thử A/B/C
 
