@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="common.css">
   <style>
     /* Chỉ dùng cho trang hướng dẫn này */
-    .ds { max-width: 760px; margin: 0 auto; padding: var(--sp-4) 14px 60px; }
+    .ds { max-width: 760px; margin: 24px auto; padding: var(--sp-5); background: var(--bg); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
     .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--sp-2); }
     .sw { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--card); font-size: var(--fs-sm); }
     .sw .chip { height: 44px; }
@@ -21,26 +21,26 @@
 <body>
 <div class="ds">
   <h1 style="font-size:22px;margin:0">Design system dùng chung</h1>
-  <p class="muted">Cả 3 option A, B, C dùng chung màu, chữ và thành phần dưới đây (file <code>common.css</code>). Cùng một ý nghĩa thì dùng cùng một màu và cùng một thành phần ở mọi option, để tester so sánh <b>cơ chế</b> chứ không bị phân tâm vì giao diện khác nhau.</p>
+  <p class="muted">Dựa trên <b>shadcn/ui</b> (theme zinc, <a href="https://ui.shadcn.com" target="_blank">ui.shadcn.com</a>) và bảng màu Tailwind CSS. Cả 3 option A, B, C dùng chung màu, chữ và thành phần dưới đây (file <code>common.css</code>). Cùng một ý nghĩa thì dùng cùng một màu và cùng một thành phần ở mọi option, để tester so sánh <b>cơ chế</b> chứ không bị phân tâm vì giao diện khác nhau.</p>
   <p><a href="index.html">← Về trang chọn phương án</a></p>
 
   <div class="section-title">1. Màu và ý nghĩa</div>
   <div class="swatches" id="swatches"></div>
-  <p class="muted" style="font-size:var(--fs-sm)">Màu trạng thái có nghĩa cố định: <b>xanh lá</b> = chắc chắn hoặc đã xong · <b>tím</b> = trung bình · <b>vàng</b> = AI không chắc, cần người dùng xem · <b>đỏ</b> = bỏ hoặc xoá · <b>xanh dương</b> = hành động chính hoặc thứ do AI tạo.</p>
+  <p class="muted" style="font-size:var(--fs-sm)">Màu trạng thái có nghĩa cố định: <b>xanh lá</b> = chắc chắn hoặc đã xong · <b>tím</b> = trung bình · <b>vàng</b> = AI không chắc, cần người dùng xem · <b>đỏ</b> = bỏ hoặc xoá · <b>xanh dương</b> = thứ do AI tạo hoặc lời giải thích về AI · <b>đen</b> = hành động chính.</p>
 
   <div class="section-title">2. Chữ</div>
   <div class="card">
-    <div style="font-size:var(--fs-lg);font-weight:var(--fw-bold)">Tiêu đề màn hình · --fs-lg 18px</div>
+    <div style="font-size:var(--fs-lg);font-weight:var(--fw-bold)">Tiêu đề màn hình · --fs-lg 20px</div>
     <div style="font-size:var(--fs-md)">Chữ thường · --fs-md 15px</div>
     <div style="font-size:var(--fs-sm)" class="muted">Chú thích, minh chứng · --fs-sm 13px</div>
     <div style="font-size:var(--fs-xs)" class="muted">Nhãn, giờ · --fs-xs 12px</div>
-    <div class="muted" style="font-size:var(--fs-sm);margin-top:6px">Font: Be Vietnam Pro (nếu không tải được sẽ dùng font hệ thống). Đậm dùng --fw-bold 600.</div>
+    <div class="muted" style="font-size:var(--fs-sm);margin-top:6px">Font: Inter (có hỗ trợ tiếng Việt; không tải được thì dùng font hệ thống). Đậm dùng --fw-bold 600.</div>
   </div>
 
   <div class="section-title">3. Khoảng cách và bo góc</div>
   <div class="card" style="font-size:14px">
     Khoảng cách theo bội số 4px: <code>--sp-1</code> 4 · <code>--sp-2</code> 8 · <code>--sp-3</code> 12 · <code>--sp-4</code> 16 · <code>--sp-5</code> 24.<br>
-    Bo góc: <code>--radius-sm</code> 8px (ô nhập, thông điệp) · <code>--radius</code> 12px (thẻ) · <code>--radius-pill</code> (nhãn).
+    Bo góc: <code>--radius-sm</code> 6px (nút nhỏ) · <code>--radius</code> 10px (nút, ô nhập, thông điệp) · <code>--radius-lg</code> 14px (thẻ) · <code>--radius-pill</code> (nhãn).
   </div>
 
   <div class="section-title">4. Thành phần</div>
@@ -82,12 +82,12 @@
 <script src="common.js"></script>
 <script>
   var tokens = [
-    ["--accent", "Hành động chính, do AI tạo"], ["--accent-soft", "Nền khung giải thích"],
+    ["--primary", "Hành động chính (nút đen)"], ["--accent", "Do AI tạo, giải thích về AI"], ["--accent-soft", "Nền khung giải thích"],
     ["--ok", "Chắc chắn, đã xong"], ["--ok-soft", "Nền xác nhận"],
     ["--info", "Độ tự tin trung bình"], ["--warn", "AI không chắc, cần xem"],
     ["--warn-soft", "Nền cảnh báo"], ["--danger", "Bỏ, xoá"],
-    ["--dark", "Thông báo hệ thống"], ["--text", "Chữ chính"],
-    ["--muted", "Chữ phụ"], ["--line", "Viền"], ["--bg", "Nền trang"], ["--card", "Nền thẻ"]
+    ["--text", "Chữ chính"],
+    ["--muted", "Chữ phụ"], ["--line", "Viền"], ["--muted-bg", "Nền minh chứng, thẻ đã bỏ"], ["--bg", "Nền màn hình app"], ["--card", "Nền thẻ"]
   ];
   document.getElementById("swatches").innerHTML = tokens.map(function (t) {
     return '<div class="sw"><div class="chip" style="background:var(' + t[0] + ')"></div><div><code>' + t[0] + '</code><br>' + t[1] + '</div></div>';
