@@ -3,6 +3,7 @@
 - Tester: P1 (người đã phỏng vấn ở ngày 17) · Thứ tự thử: B → C → A
 - Tester đã từng gặp tình huống (câu hỏi bối cảnh): [ ] Có  [ ] Không
 - Ngày test: …/12/2026
+- Tester đồng ý ghi âm: [ ] Có  [ ] Không · Link bản ghi (Drive, "Anyone with the link"): …
 
 > Ghi **fact trước**: tester làm gì, bấm gì, nói gì (nguyên văn trong ngoặc kép), dừng ở đâu. Diễn giải để ở phần 4 tầng bên dưới.
 
@@ -13,6 +14,8 @@
 | Evidence Checking: có mở ghi chú gốc, có đọc cảnh báo không | | | |
 | Control & Recovery: có phát hiện mục sai và sửa bằng nút nào | | | |
 | Help Needed: số lần hỏi người điều phối | | | |
+| Hoàn thành nhiệm vụ? (nếu không: kẹt ở đâu) | | | |
+| Nhiễu giao diện chung (bấm vào ô tìm kiếm, dải ngày, nút +, thanh dưới…) | | | |
 
 **Selected Option:** Option [ A / B / C ]
 
