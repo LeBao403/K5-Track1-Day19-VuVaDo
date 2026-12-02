@@ -5,39 +5,273 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Phương án A · Prototype</title>
   <link rel="stylesheet" href="common.css">
+  <style>
+    .app { overflow: hidden; padding: 0; }
+    .screen-content {
+      flex: 1;
+      min-block-size: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      padding: var(--sp-5) var(--sp-4);
+    }
+    .screen-content::-webkit-scrollbar { display: none; }
+    .flow-hint { margin: 0 0 var(--sp-3); font-size: var(--fs-sm); }
+    .note-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .note:has(.due-controls:not([hidden])) { grid-column: 1 / -1; }
+    .note-actions { margin-block-start: var(--sp-3); }
+    .note-actions [hidden] { display: none; }
+    .mark-task { height: auto; min-block-size: var(--sp-6); max-inline-size: 100%; padding-block: var(--sp-1); text-align: center; }
+    .due-controls { padding-block-start: var(--sp-3); border-block-start: thin solid var(--line); }
+    .due-controls label { font-weight: var(--fw-medium); }
+    .due-controls .field { flex: 1; min-inline-size: 0; }
+    .due-controls p { margin: 0; }
+    .suggest-due { justify-self: start; }
+    .due-suggestion { scroll-margin-block: var(--sp-2); }
+    .due-suggestion.panel { margin: 0; }
+    .due-suggestion p + p { margin-block-start: var(--sp-1); }
+    .due-suggestion button { margin-block-start: var(--sp-2); }
+    #tasks { padding: 0; margin: 0; list-style: none; }
+    .task .warn, .task-actions { margin-block-start: var(--sp-2); }
+    .src summary:focus-visible { outline: thin solid var(--ring); outline-offset: var(--sp-1); }
+    .btn-danger:hover { background: var(--card); border-color: var(--danger); }
+    .option-nav { position: static; margin: 0; }
+    .option-nav .btn-primary {
+      min-block-size: calc(var(--sp-6) + var(--sp-3));
+      padding-inline: var(--sp-5);
+    }
+  </style>
 </head>
 <body>
 <!--
   THÔNG TIN KIỂM THỬ: OPTION A (Tự đánh dấu khi ghi) · phụ trách: Đinh Lê Thịnh
   (Ghi chú cho người điều phối, tester không nhìn thấy.)
-  Kỳ vọng hành vi của tester:
-  Điểm nóng cần quan sát:
-  Những thứ CẤM giải thích:
+  Kỳ vọng hành vi: tester tự đánh dấu việc, tự chọn hạn hoặc giữ trạng thái chưa rõ hạn.
+  Điểm nóng: bỏ sót việc, đánh dấu nhầm ghi chú mua đồ, xử lý bài tập chưa rõ hạn, dùng hoặc bỏ qua gợi ý.
+  Không chỉ nút thao tác, không nói ghi chú nào là việc hoặc gợi ý ngày nào đúng.
 -->
-  <div class="app">
-    <div class="topbar" id="topbar"></div>
+  <main class="app">
+    <div class="screen-content" id="screen-content">
+      <div class="topbar" id="topbar"></div>
 
-    <!-- MÀN HÌNH 1: BỐI CẢNH CHUNG (không sửa phần này để giữ 70% giống nhau) -->
-    <div class="section-title">Ghi chú trong ngày</div>
-    <div id="notes"></div>
+      <!-- Màn hình bối cảnh dùng chung nằm ở index.html. -->
+      <section id="interaction" aria-labelledby="notes-heading">
+        <h2 class="section-title" id="notes-heading" tabindex="-1">Ghi chú trong ngày</h2>
+        <p class="flow-hint muted">Bạn tự đánh dấu việc và chọn hạn. AI chỉ gợi ý hạn khi bạn bấm <strong>Gợi ý hạn</strong>.</p>
+        <div id="notes"></div>
+      </section>
 
-    <!-- MÀN HÌNH 2 và 3: TƯƠNG TÁC THEN CHỐT và KẾT QUẢ (phần riêng của Option A) -->
-    <div id="critical">
-      <div class="placeholder">Khu vực tương tác then chốt của Phương án A<br>(Đinh Lê Thịnh dựng)</div>
+      <section id="critical" aria-labelledby="tasks-heading" hidden>
+        <h2 class="section-title" id="tasks-heading" tabindex="-1">Danh sách việc</h2>
+        <p class="card muted" id="tasks-empty">Chưa có việc nào. Quay lại ghi chú để đánh dấu việc cần làm.</p>
+        <ul id="tasks" hidden></ul>
+      </section>
     </div>
-  </div>
+    <nav class="tabbar option-nav" aria-label="Điều hướng phương án A">
+      <button class="btn-primary" id="switch-screen" type="button" aria-controls="critical">Xem danh sách việc</button>
+    </nav>
+  </main>
 
-  <div class="footer"><div class="inner">
-    <a class="btn" href="index.html">Về trang chọn phương án</a>
-    <button class="btn-danger" onclick="resetPrototype()">Làm lại từ đầu</button>
-  </div></div>
+  <footer class="footer">
+    <div class="inner">
+      <a class="btn" href="index.html">Về trang chọn phương án</a>
+      <button class="btn-danger" id="reset-option" type="button">Làm lại từ đầu</button>
+    </div>
+  </footer>
 
   <script src="fixture.js"></script>
   <script src="common.js"></script>
   <script>
+    const { notes } = window.FIXTURE;
+    const markedTasks = new Map();
+    // Ngày gợi ý cho tình huống 2/12/2026, đối chiếu với ghi chú gốc.
+    const dueSuggestions = {
+      n1: { date: "2026-12-04", evidence: "thứ 6 demo với thầy" },
+      n2: { date: "2026-12-07", evidence: "trước buổi mentoring thứ Hai" },
+      n3: { date: "2026-12-05", evidence: "trước ngày 5" }
+    };
+    const formatDate = new Intl.DateTimeFormat("vi-VN", {
+      day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC"
+    });
+    const taskList = document.getElementById("tasks");
+    const emptyMessage = document.getElementById("tasks-empty");
+    const interaction = document.getElementById("interaction");
+    const result = document.getElementById("critical");
+    const switchScreen = document.getElementById("switch-screen");
+    const screenContent = document.getElementById("screen-content");
+    let notesScrollTop = 0;
+
+    function showScreen(showResult, focusTarget) {
+      if (showResult) notesScrollTop = screenContent.scrollTop;
+      interaction.hidden = showResult;
+      result.hidden = !showResult;
+      switchScreen.textContent = showResult ? "Quay lại ghi chú" : "Xem danh sách việc";
+      switchScreen.setAttribute("aria-controls", showResult ? interaction.id : result.id);
+      const heading = document.getElementById(showResult ? "tasks-heading" : "notes-heading");
+      if (focusTarget) {
+        focusTarget.scrollIntoView({ block: "center" });
+      } else {
+        screenContent.scrollTop = showResult ? 0 : notesScrollTop;
+      }
+      (focusTarget || heading).focus({ preventScroll: true });
+    }
+
+    switchScreen.addEventListener("click", () => showScreen(result.hidden));
+
+    document.getElementById("reset-option").addEventListener("click", () => {
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.href.split("#")[0]);
+      }
+      screenContent.scrollTop = 0;
+      window.scrollTo(0, 0);
+      resetPrototype();
+    });
+
     renderTopbar("topbar", "Phương án A");
-    renderNotes("notes");
-    // Code riêng của Option A viết bên dưới. Dữ liệu: window.FIXTURE.notes, window.FIXTURE.aiTasks
+    renderNotes("notes", {
+      extra: ({ id }) => `
+        <div class="note-actions">
+          <button class="btn-small mark-task" type="button" aria-controls="due-${id}" aria-expanded="false">
+            Đánh dấu là việc
+          </button>
+          <div class="edit-form due-controls" id="due-${id}" hidden>
+            <div class="row">
+              <label for="date-${id}">Hạn</label>
+              <input class="field" type="date" id="date-${id}" aria-describedby="due-hint-${id}">
+              <button class="btn-small btn-danger clear-due" type="button" hidden>Xóa hạn</button>
+            </div>
+            <p class="flow-hint muted" id="due-hint-${id}">Có thể để trống nếu chưa rõ hạn.</p>
+            <button class="btn-small suggest-due" type="button" aria-controls="suggestion-${id}" aria-expanded="false">
+              Gợi ý hạn
+            </button>
+            <div class="due-suggestion" id="suggestion-${id}" hidden></div>
+          </div>
+        </div>`
+    });
+
+    function renderTasks() {
+      taskList.replaceChildren();
+      taskList.hidden = markedTasks.size === 0;
+      emptyMessage.hidden = !taskList.hidden;
+
+      for (const note of notes) {
+        if (!markedTasks.has(note.id)) continue;
+
+        const due = markedTasks.get(note.id);
+        const item = document.createElement("li");
+        item.className = "card task";
+        const content = document.createElement("div");
+        content.className = "name";
+        content.textContent = note.content;
+        const deadline = document.createElement("div");
+        deadline.className = due ? "due" : "warn";
+        deadline.textContent = due ? `Hạn ${formatDate.format(new Date(due))}` : "Chưa rõ hạn";
+        const source = document.createElement("details");
+        source.className = "src";
+        const sourceLabel = document.createElement("summary");
+        sourceLabel.textContent = `Thông tin nguồn lúc ${note.time}`;
+        const evidence = document.createElement("div");
+        evidence.className = "full";
+        evidence.textContent = `${note.typeLabel} · ${note.title}`;
+        source.append(sourceLabel, evidence);
+
+        const actions = document.createElement("div");
+        actions.className = "row task-actions";
+        const edit = document.createElement("button");
+        edit.className = "btn-small";
+        edit.textContent = "Sửa hạn";
+        edit.addEventListener("click", () => showScreen(false, document.getElementById(`date-${note.id}`)));
+        const remove = document.createElement("button");
+        remove.className = "btn-small btn-danger";
+        remove.textContent = "Bỏ đánh dấu";
+        remove.addEventListener("click", () => {
+          document.querySelector(`#note-${note.id} .mark-task`).click();
+          document.getElementById("tasks-heading").focus();
+        });
+        actions.append(edit, remove);
+        item.append(content, deadline, source, actions);
+        taskList.append(item);
+      }
+    }
+
+    for (const { id } of notes) {
+      const noteCard = document.getElementById(`note-${id}`);
+      const markButton = noteCard.querySelector(".mark-task");
+      const controls = document.getElementById(`due-${id}`);
+      const dateInput = document.getElementById(`date-${id}`);
+      const dateHint = document.getElementById(`due-hint-${id}`);
+      const clearButton = noteCard.querySelector(".clear-due");
+      const suggestButton = noteCard.querySelector(".suggest-due");
+      const suggestionPanel = document.getElementById(`suggestion-${id}`);
+
+      function saveDue() {
+        const due = dateInput.value;
+        markedTasks.set(id, due);
+        clearButton.hidden = !due;
+        dateHint.textContent = due
+          ? `Hạn đã chọn ${formatDate.format(new Date(due))}.`
+          : "Có thể để trống nếu chưa rõ hạn.";
+        renderTasks();
+      }
+
+      markButton.addEventListener("click", () => {
+        const marked = controls.hidden;
+        controls.hidden = !marked;
+        markButton.setAttribute("aria-expanded", marked);
+        markButton.textContent = marked ? "Bỏ đánh dấu" : "Đánh dấu là việc";
+        markButton.classList.toggle("btn-danger", marked);
+
+        if (marked) {
+          saveDue();
+        } else {
+          markedTasks.delete(id);
+          dateInput.value = "";
+          clearButton.hidden = true;
+          suggestionPanel.hidden = true;
+          suggestButton.setAttribute("aria-expanded", "false");
+          renderTasks();
+        }
+      });
+
+      dateInput.addEventListener("change", saveDue);
+      clearButton.addEventListener("click", () => {
+        dateInput.value = "";
+        dateInput.focus();
+        saveDue();
+      });
+
+      suggestButton.addEventListener("click", () => {
+        const showSuggestion = suggestionPanel.hidden;
+        suggestionPanel.hidden = !showSuggestion;
+        suggestButton.setAttribute("aria-expanded", showSuggestion);
+        if (!showSuggestion) return;
+
+        const suggestion = dueSuggestions[id];
+        suggestionPanel.classList.toggle("panel", Boolean(suggestion));
+        suggestionPanel.classList.toggle("warn", !suggestion);
+        const message = document.createElement("p");
+        suggestionPanel.replaceChildren(message);
+        if (suggestion) {
+          message.textContent = `AI gợi ý ${formatDate.format(new Date(suggestion.date))}.`;
+          const evidence = document.createElement("p");
+          evidence.textContent = `Trong ghi chú có đoạn “${suggestion.evidence}”.`;
+          const applyButton = document.createElement("button");
+          applyButton.type = "button";
+          applyButton.className = "btn-small";
+          applyButton.textContent = "Dùng ngày gợi ý";
+          applyButton.addEventListener("click", () => {
+            dateInput.value = suggestion.date;
+            saveDue();
+          });
+          suggestionPanel.append(evidence, applyButton);
+        } else {
+          message.textContent = id === "n6"
+            ? "AI chưa thấy hạn trong ghi chú. Bạn có thể kiểm tra trên LMS."
+            : "AI chưa thấy hạn trong ghi chú.";
+        }
+        suggestionPanel.scrollIntoView({ block: "nearest" });
+      });
+    }
   </script>
 </body>
 </html>

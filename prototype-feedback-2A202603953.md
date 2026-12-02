@@ -1,11 +1,18 @@
 # Prototype Feedback Note: Đinh Lê Thịnh (2A202603953)
 
 - Tester: P2 (người đã phỏng vấn ở ngày 17) · Thứ tự thử: A → B → C
+- Trạng thái: Chưa có dữ liệu phiên test.
 - Tester đã từng gặp tình huống (câu hỏi bối cảnh): [ ] Có  [ ] Không
 - Ngày test: …/12/2026
 - Tester đồng ý ghi âm: [ ] Có  [ ] Không · Link bản ghi (Drive, "Anyone with the link"): …
 
 > Ghi **fact trước**: tester làm gì, bấm gì, nói gì (nguyên văn trong ngoặc kép), dừng ở đâu. Diễn giải để ở phần 4 tầng bên dưới.
+
+### Gợi ý quan sát dành cho người điều phối
+
+- **A** — Ghi lại các mục P2 tự đánh dấu và hạn đã chọn. Nếu P2 mở gợi ý, ghi họ đọc căn cứ, dùng ngày gợi ý, chọn ngày khác hay để trống. Ghi cả việc bị bỏ sót hoặc bị đánh dấu nhầm.
+- **B** — Ghi P2 có kiểm tra ghi chú gốc trước khi duyệt không và xử lý mục mua đồ, bài tập chưa rõ hạn thế nào trước khi lưu.
+- **C** — Ghi P2 làm gì khi thấy thông báo, có kiểm tra nguồn của hai mục trên không, và chọn sửa, bỏ hay hoàn tác.
 
 | Tiêu điểm quan sát | Option A | Option B | Option C |
 | :--- | :--- | :--- | :--- |
