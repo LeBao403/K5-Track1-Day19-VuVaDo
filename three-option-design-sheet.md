@@ -6,6 +6,18 @@
 
 Xem [README mục 2](README.md#2-hypothesis-problem). Cả 3 option cùng giải đúng bài toán này, cho cùng một người dùng, trong cùng một tình huống.
 
+## 1b. Nguồn từ Solution Parking Lot ngày 17
+
+Cả 3 option lấy từ Parking Lot ngày 17 (README repo ngày 17, mục 2), không nghĩ thêm ý tưởng mới:
+
+| Option | Ý tưởng gốc trong Parking Lot ngày 17 | Điều chỉnh |
+| :--- | :--- | :--- |
+| A: Tự đánh dấu khi ghi | #2 "Gắn nhãn nhanh 'Việc cần làm' + 'Hôm nay / Tuần này' ngay lúc ghi" (không AI) | Giữ người dùng làm chính, thêm nút hỏi AI gợi ý hạn khi cần |
+| B: Cuối ngày rà cùng AI | #3 "Nhắc cố định cuối ngày để tự lướt ghi chú mới nhất và giữ lại việc cần làm" (không AI) | Thêm AI soạn nháp danh sách để người dùng duyệt |
+| C: AI tự gom và nhắc | #1 "Mỗi tối tự quét ghi chú, nhận ra việc cần làm, đoán hạn, gom danh sách, đặt nhắc" (AI) | Giữ nguyên, thêm xem lại, sửa và hoàn tác |
+
+Option A là hướng người dùng nắm toàn quyền (user-led), đáp ứng yêu cầu phải có ít nhất một hướng như vậy.
+
 ## 2. Comparison Contract
 
 ### 2.1. 70% giữ nguyên cho cả A, B, C
