@@ -51,6 +51,12 @@ Chi tiết cơ chế, Comparison Contract, Distance Check và Human–AI Decisio
 
 ### Đinh Lê Thịnh (2A202603953)
 
+**Option phụ trách:** Option A, Tự đánh dấu khi ghi. Mình dựng luồng đánh dấu ghi chú thành việc, đặt hoặc sửa hạn và xem danh sách việc kèm ghi chú gốc. Người dùng có thể bỏ đánh dấu hoặc để trống hạn nếu chưa rõ.
+
+**Đóng góp vào Human–AI Decision Table:** Mình phụ trách cột Option A và chọn **Don't Act** ở bước phân loại và đặt hạn: AI chỉ gợi ý khi người dùng bấm hỏi, trích đoạn ghi chú làm căn cứ và không tự điền ngày. Nếu nguồn không nêu hạn, AI báo chưa rõ thay vì đoán.
+
+**Phối hợp với nhóm và kiểm thử:** Điều phối phiên thử cả ba option với P2 và ghi lại kết quả trong [phiếu kiểm thử P2](prototype-feedback-2A202603953.md).
+
 ### Lê Quân Bảo (2A202603888)
 
 **Option phụ trách:** Option C, AI tự gom và nhắc (mức tự trị cao).
