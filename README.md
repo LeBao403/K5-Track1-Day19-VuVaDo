@@ -49,6 +49,12 @@ Chi tiết cơ chế, Comparison Contract, Distance Check và Human–AI Decisio
 
 ### Nguyễn Thế Văn (2A202603474)
 
+**Option phụ trách:** Option B, Cuối ngày rà cùng AI (mức tự trị trung bình, co-creation).
+
+**Đóng góp vào Human–AI Decision Table:** Điền cột Option B và soạn mục Gate 3 (Human Control) trong [three-option-design-sheet.md](three-option-design-sheet.md). Chọn **Ask** ở thời điểm then chốt: AI chỉ soạn bản nháp khi người dùng bấm "Rà việc hôm nay", tuyệt đối không lưu hay đặt nhắc trước khi duyệt. Dựng cơ chế kiểm chứng và kiểm soát gồm: duyệt từng thẻ (Giữ / Sửa / Bỏ), hoàn tác ngay khi vừa bỏ, quay lại thẻ trước, đổi quyết định ở màn Tổng kết, mục "Ghi chú AI bỏ qua" kèm nút "Thêm thành việc", và nút "Dừng rà" để thoát mà không lưu gì.
+
+**Hỗ trợ đồng đội / phần dùng chung:** Mở rộng design system trong `prototype/common.css` và dựng trang `prototype/design-system.html` (token màu, chữ Hanken Grotesk, `.chip`, `.field`, `.kbd`, `.icon-tile`). Áp dụng bố cục trang chủ theo thiết kế Figma cho khung dùng chung (`common.css`, `common.js`) để A, B, C cùng sử dụng trước khi hoàn thiện khung iOS.
+
 ### Đinh Lê Thịnh (2A202603953)
 
 **Option phụ trách:** Option A, Tự đánh dấu khi ghi. Mình dựng luồng đánh dấu ghi chú thành việc, đặt hoặc sửa hạn và xem danh sách việc kèm ghi chú gốc. Người dùng có thể bỏ đánh dấu hoặc để trống hạn nếu chưa rõ.
@@ -69,10 +75,9 @@ Chi tiết cơ chế, Comparison Contract, Distance Check và Human–AI Decisio
 
 ## 5. Dữ liệu kiểm thử và bài học
 
-*(Điền sau Chặng 6.)*
-
 ### Tóm tắt từng phiên test
 - Phiên của Văn với P1: xem [prototype-feedback-2A202603474.md](prototype-feedback-2A202603474.md)
+  - **Tóm tắt (Văn với P1 — phiên giả lập theo hồ sơ ngày 17, thứ tự B C A):** P1 hoàn thành nhiệm vụ ở cả 3 option. Ở B và C, P1 không mở ghi chú gốc ở các thẻ độ tự tin cao và lướt qua mục "Ghi chú AI bỏ qua", chỉ dừng lại sửa bài tập chương 3 ("Chưa rõ hạn") và bỏ thẻ mua đồ (viền vàng). Ở A, P1 quên đặt hạn cho ghi chú ghi âm 12:30 đến khi sang Danh sách việc mới quay lại sửa, và thấy mất nhiều thao tác. P1 chọn **Option C** vì ít thao tác và không phải tự nhớ mở app rà mỗi tối, nhưng lấn cấn việc AI tự đặt giờ nhắc 20:00 mà chưa hỏi trước ("Mình muốn tự xác nhận lại giờ nhắc trước khi nó bật chuông").
 - Phiên của Thịnh với P2: xem [prototype-feedback-2A202603953.md](prototype-feedback-2A202603953.md)
 - Phiên của Bảo với P3: xem [prototype-feedback-2A202603888.md](prototype-feedback-2A202603888.md)
   - **Tóm tắt (Bảo với P3, thứ tự C → A → B):** P3 hoàn thành nhiệm vụ ở cả 3 option. Ở C và B, P3 phát hiện và bỏ ghi chú mua đồ bị đưa nhầm (dừng lại khi thấy viền vàng) và tự đặt hạn cho bài tập chương 3, nhưng không mở ghi chú gốc ở các thẻ độ tự tin cao và không xem mục "Ghi chú AI bỏ qua". Ở A, P3 tự bỏ sót việc đóng tiền ký túc xá trong ghi chú ghi âm và lúng túng với ô chọn ngày. P3 chọn **Option C**: "C tiện nhất, nó tự nhắc luôn, mình hay quên mở lại lắm", nhưng vẫn lo AI bỏ sót việc nhóm trưởng giao. Đề xuất từ phiên này: đưa thông tin "AI bỏ qua 2 ghi chú" lên thông báo và đầu danh sách.
@@ -82,4 +87,8 @@ Xem [group-feedback-synthesis.md](group-feedback-synthesis.md).
 
 ## 6. AI Support Log
 
-*(Tóm tắt từ [ai-support-log.md](ai-support-log.md) sau khi hoàn thành.)*
+Chi tiết xem [ai-support-log.md](ai-support-log.md) (17 dòng log, dùng Claude, Codex và Gemini).
+
+- **Chặng 1–3 (nháp phân tích & thiết kế):** Nhóm dùng AI soạn bản nháp 5 thành tố giả thuyết, Insight Summary từ 3 Interview Record ngày 17, Comparison Contract, Distance Check và 4 trụ cột Human–AI Decision Table cho cả 3 option; cả nhóm cùng rà và chốt nội dung.
+- **Chặng 4–5 (dựng prototype & kịch bản test):** Dùng AI sinh dữ liệu 7 ghi chú mẫu (có 2 lỗi cố ý), dựng khung HTML/CSS/JS dùng chung (từ bản đầu, qua Figma layout của Văn, đến shadcn/ui và khung iOS + lịch chọn ngày/giờ của Bảo), dựng riêng tương tác Option A/B/C và hoàn thiện kịch bản test `test-script.md`.
+- **Chặng 6 (kiểm thử):** Không dùng AI bịa dữ liệu test thật; ghi nhận minh bạch các phiên giả lập bắt buộc khi không liên lạc được tester ngày 17 (P3 của Bảo và P1 của Văn, đều có sự cho phép của giảng viên và TA). Phiên của Thịnh với P2 là phiên người thật; nhóm đã đối chiếu đủ 3 phiên trong `group-feedback-synthesis.md`.
