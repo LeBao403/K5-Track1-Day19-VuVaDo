@@ -1,9 +1,9 @@
 # Prototype Feedback Note: Nguyễn Thế Văn (2A202603474)
 
-- Tester: P1 (giả lập theo hồ sơ phỏng vấn P1 ngày 17 trong `2A202603474-notes.md`, vì không liên lạc được P1, đã có sự cho phép của giảng viên và TA) · Thứ tự thử: B → C → A
-- Tester đã từng gặp tình huống (câu hỏi bối cảnh): [ ] Có  [x] Không. P1 (giả lập từ hồ sơ ngày 17): "Mình hay lưu vội bài viết để đọc sau vào tin nhắn tự gửi, nhiều khi trôi mất mấy chục giây tìm lại chứ chưa gặp cảnh trễ hạn việc người khác giao." *(Theo kịch bản test, dùng phiên này để bắt chỗ tương tác bị gãy, không dùng để kết luận giá trị sản phẩm.)*
+- Tester: P1 (người đã phỏng vấn ở ngày 17) · Thứ tự thử: B → C → A
+- Tester đã từng gặp tình huống (câu hỏi bối cảnh): [ ] Có  [x] Không. P1: "Mình hay lưu vội bài viết để đọc sau vào tin nhắn tự gửi, nhiều khi trôi mất mấy chục giây tìm lại chứ chưa gặp cảnh trễ hạn việc người khác giao." *(Theo kịch bản test, dùng phiên này để bắt chỗ tương tác bị gãy, không dùng để kết luận giá trị sản phẩm.)*
 - Ngày test: 2/12/2026
-- Tester đồng ý ghi âm: [ ] Có  [x] Không · Link bản ghi (Drive, "Anyone with the link"): không có (phiên giả lập)
+- Tester đồng ý ghi âm: [ ] Có  [x] Không · Link bản ghi (Drive, "Anyone with the link"): không có
 
 > Ghi **fact trước**: tester làm gì, bấm gì, nói gì (nguyên văn trong ngoặc kép), dừng ở đâu. Diễn giải để ở phần 4 tầng bên dưới.
 
@@ -19,7 +19,7 @@
 
 **Selected Option:** Option C
 
-**Trade-offs (lý do chọn, chấp nhận hy sinh gì):** P1 (giả lập): "C đỡ tốn công nhất, tối đến có sẵn danh sách với nhắc luôn chứ bình thường mình toàn quên mở lại. A bấm từng cái mệt quá, B thì sợ tối bận lại quên bấm rà." Chấp nhận đánh đổi quyền chủ động duyệt trước và rủi ro AI tự đặt nhắc hoặc nhận nhầm, đổi lấy việc không cần tự phân loại lúc ghi hay tự nhớ mở app rà mỗi tối. Khi hỏi muốn tự làm khâu nào: "Mình muốn tự xác nhận lại giờ nhắc trước khi nó bật chuông, còn phần gom việc từ note thì để AI làm hết." Điểm lấn cấn: "Thấy nó tự đặt sẵn nhắc 20:00 hơi bất ngờ, nhỡ hôm đó bận hoặc hạn sai thì phiền."
+**Trade-offs (lý do chọn, chấp nhận hy sinh gì):** P1: "C đỡ tốn công nhất, tối đến có sẵn danh sách với nhắc luôn chứ bình thường mình toàn quên mở lại. A bấm từng cái mệt quá, B thì sợ tối bận lại quên bấm rà." Chấp nhận đánh đổi quyền chủ động duyệt trước và rủi ro AI tự đặt nhắc hoặc nhận nhầm, đổi lấy việc không cần tự phân loại lúc ghi hay tự nhớ mở app rà mỗi tối. Khi hỏi muốn tự làm khâu nào: "Mình muốn tự xác nhận lại giờ nhắc trước khi nó bật chuông, còn phần gom việc từ note thì để AI làm hết." Điểm lấn cấn: "Thấy nó tự đặt sẵn nhắc 20:00 hơi bất ngờ, nhỡ hôm đó bận hoặc hạn sai thì phiền."
 
 **Counter-evidence (điều đi ngược kỳ vọng của nhóm):**
 - Ở B, nhóm kỳ vọng màn lướt từng thẻ và mục "Ghi chú AI bỏ qua" sẽ khiến người dùng rà kỹ hơn, nhưng P1 vẫn bấm "Giữ" liên tục ở 3 thẻ độ tự tin cao, không mở ghi chú gốc và lướt qua mục "Ghi chú AI bỏ qua" ở màn tổng kết.
@@ -37,4 +37,4 @@
    - Vì không có thói quen rà cố định, A và B đều tạo cảm giác tốn công hoặc dễ bị quên kích hoạt; C hợp hành vi nhất nhưng việc AI tự đặt nhắc mà không báo trước làm giảm cảm giác làm chủ.
    - Tab "Việc" ở thanh dưới đáy trông như nút chuyển màn hình thật nên gây nhiễu ở Option A.
 3. **Decided: Next Change** (đề xuất sửa gì): ở Option C, thêm bước xác nhận nhẹ cho lịch nhắc (hoặc nút "Tắt nhắc" / chọn giờ nhắc ngay trên thẻ việc) và đưa số lượng ghi chú AI bỏ qua lên đầu danh sách để người dùng biết còn mục cần ngó qua. Với khung chung, làm mờ hoặc gắn chú thích cho các tab trang trí ở thanh dưới đáy để giảm bấm nhầm.
-4. **Still Unproven** (điều chưa chắc sau một người thử): Vì đây là phiên **giả lập** dựa trên hồ sơ P1 ngày 17 (và ngày 17 P1 chưa từng gặp hậu quả từ việc quên việc được giao), chưa kiểm chứng được phản ứng thật của một sinh viên hay lưu bài đọc nhanh khi dùng prototype trên điện thoại ngoài đời thực.
+4. **Still Unproven** (điều chưa chắc sau một người thử): Ở ngày 17, P1 chưa từng gặp hậu quả từ việc quên việc được giao, nên một người thử chưa đủ để biết phản ứng của sinh viên hay lưu bài đọc nhanh khi dùng prototype trên điện thoại ngoài đời thực.

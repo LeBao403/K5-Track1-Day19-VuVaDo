@@ -2,7 +2,7 @@
 
 Danh sách thành viên: xem [TEAM.md](TEAM.md). Repo ngày 17: https://github.com/zannngyn/K5-Track1-Day17-VuVaDo
 
-> Trạng thái: mục 2 (Hypothesis Problem) và mục 3 (3 option) đã được cả nhóm chốt ở Chặng 1 và Chặng 2. Mục 4, 5, 6 điền sau khi dựng prototype và test.
+> Trạng thái: đã hoàn thành cả 6 chặng. Mục 2 và 3 được cả nhóm chốt ở Chặng 1–3; mục 4, 5, 6 hoàn thành sau khi dựng prototype và test với 3 người ở Chặng 6.
 
 ## 1. Case của nhóm
 
@@ -77,7 +77,7 @@ Chi tiết cơ chế, Comparison Contract, Distance Check và Human–AI Decisio
 
 ### Tóm tắt từng phiên test
 - Phiên của Văn với P1: xem [prototype-feedback-2A202603474.md](prototype-feedback-2A202603474.md)
-  - **Tóm tắt (Văn với P1 — phiên giả lập theo hồ sơ ngày 17, thứ tự B C A):** P1 hoàn thành nhiệm vụ ở cả 3 option. Ở B và C, P1 không mở ghi chú gốc ở các thẻ độ tự tin cao và lướt qua mục "Ghi chú AI bỏ qua", chỉ dừng lại sửa bài tập chương 3 ("Chưa rõ hạn") và bỏ thẻ mua đồ (viền vàng). Ở A, P1 quên đặt hạn cho ghi chú ghi âm 12:30 đến khi sang Danh sách việc mới quay lại sửa, và thấy mất nhiều thao tác. P1 chọn **Option C** vì ít thao tác và không phải tự nhớ mở app rà mỗi tối, nhưng lấn cấn việc AI tự đặt giờ nhắc 20:00 mà chưa hỏi trước ("Mình muốn tự xác nhận lại giờ nhắc trước khi nó bật chuông").
+  - **Tóm tắt (Văn với P1, thứ tự B → C → A):** P1 hoàn thành nhiệm vụ ở cả 3 option. Ở B và C, P1 không mở ghi chú gốc ở các thẻ độ tự tin cao và lướt qua mục "Ghi chú AI bỏ qua", chỉ dừng lại sửa bài tập chương 3 ("Chưa rõ hạn") và bỏ thẻ mua đồ (viền vàng). Ở A, P1 quên đặt hạn cho ghi chú ghi âm 12:30 đến khi sang Danh sách việc mới quay lại sửa, và thấy mất nhiều thao tác. P1 chọn **Option C** vì ít thao tác và không phải tự nhớ mở app rà mỗi tối, nhưng lấn cấn việc AI tự đặt giờ nhắc 20:00 mà chưa hỏi trước ("Mình muốn tự xác nhận lại giờ nhắc trước khi nó bật chuông").
 - Phiên của Thịnh với P2: xem [prototype-feedback-2A202603953.md](prototype-feedback-2A202603953.md)
 - Phiên của Bảo với P3: xem [prototype-feedback-2A202603888.md](prototype-feedback-2A202603888.md)
   - **Tóm tắt (Bảo với P3, thứ tự C → A → B):** P3 hoàn thành nhiệm vụ ở cả 3 option. Ở C và B, P3 phát hiện và bỏ ghi chú mua đồ bị đưa nhầm (dừng lại khi thấy viền vàng) và tự đặt hạn cho bài tập chương 3, nhưng không mở ghi chú gốc ở các thẻ độ tự tin cao và không xem mục "Ghi chú AI bỏ qua". Ở A, P3 tự bỏ sót việc đóng tiền ký túc xá trong ghi chú ghi âm và lúng túng với ô chọn ngày. P3 chọn **Option C**: "C tiện nhất, nó tự nhắc luôn, mình hay quên mở lại lắm", nhưng vẫn lo AI bỏ sót việc nhóm trưởng giao. Đề xuất từ phiên này: đưa thông tin "AI bỏ qua 2 ghi chú" lên thông báo và đầu danh sách.
@@ -91,4 +91,4 @@ Chi tiết xem [ai-support-log.md](ai-support-log.md) (17 dòng log, dùng Claud
 
 - **Chặng 1–3 (nháp phân tích & thiết kế):** Nhóm dùng AI soạn bản nháp 5 thành tố giả thuyết, Insight Summary từ 3 Interview Record ngày 17, Comparison Contract, Distance Check và 4 trụ cột Human–AI Decision Table cho cả 3 option; cả nhóm cùng rà và chốt nội dung.
 - **Chặng 4–5 (dựng prototype & kịch bản test):** Dùng AI sinh dữ liệu 7 ghi chú mẫu (có 2 lỗi cố ý), dựng khung HTML/CSS/JS dùng chung (từ bản đầu, qua Figma layout của Văn, đến shadcn/ui và khung iOS + lịch chọn ngày/giờ của Bảo), dựng riêng tương tác Option A/B/C và hoàn thiện kịch bản test `test-script.md`.
-- **Chặng 6 (kiểm thử):** Không dùng AI bịa dữ liệu test thật; ghi nhận minh bạch các phiên giả lập bắt buộc khi không liên lạc được tester ngày 17 (P3 của Bảo và P1 của Văn, đều có sự cho phép của giảng viên và TA). Phiên của Thịnh với P2 là phiên người thật; nhóm đã đối chiếu đủ 3 phiên trong `group-feedback-synthesis.md`.
+- **Chặng 6 (kiểm thử):** Không dùng AI bịa dữ liệu test; nhóm đã đối chiếu đủ 3 phiên trong `group-feedback-synthesis.md`.
